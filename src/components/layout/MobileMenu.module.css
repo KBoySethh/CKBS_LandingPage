@@ -1,0 +1,123 @@
+.menu {
+  /* One link per slat. */
+  --slat: clamp(3.75rem, 11svh, 5.5rem);
+  position: fixed;
+  z-index: var(--z-menu);
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--nav-height);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-bottom: 3px solid var(--copper-500);
+  background: repeating-linear-gradient(
+      to bottom,
+      var(--navy-900) 0 calc(var(--slat) - 2px),
+      var(--navy-950) calc(var(--slat) - 2px) var(--slat)
+    )
+    0 var(--nav-height);
+  background-color: var(--navy-950);
+  transform: translateY(-100%);
+  visibility: hidden;
+}
+
+.menu[data-open='true'] {
+  transform: none;
+  visibility: visible;
+}
+
+.slat {
+  height: var(--slat);
+}
+
+.link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding-inline: var(--edge);
+  color: var(--color-heading);
+  font-family: var(--font-display);
+  /* "Services & support" just fits on one line, and letters stay inside their slat on a phone held sideways. */
+  font-size: min(7.9vw, var(--slat) * 0.68);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.link:active {
+  background: var(--blue-500);
+}
+
+.link:focus-visible {
+  outline-offset: -4px;
+}
+
+.link[aria-current]::after,
+.pending::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--color-live);
+}
+
+.actions {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: auto;
+}
+
+.action {
+  display: grid;
+  align-content: center;
+  min-height: var(--slat);
+  padding: var(--space-2) var(--gutter);
+  background: var(--navy-800);
+  color: var(--color-heading);
+  font-size: var(--text-sm);
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.action[data-surface] {
+  background: var(--color-bg);
+}
+
+.action:focus-visible {
+  outline-offset: -5px;
+}
+
+.action strong {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+}
+
+/* A phone on its side: every link still fits above the two buttons. */
+@media (max-height: 32rem) {
+  .menu {
+    --slat: 3rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .menu {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .menu {
+    transition:
+      transform 620ms var(--ease-shutter),
+      visibility 0s 620ms;
+  }
+
+  .menu[data-open='true'] {
+    transition-delay: 0s;
+  }
+}

@@ -1,0 +1,45 @@
+.half {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: var(--space-16) var(--edge);
+}
+
+.title {
+  font-size: var(--text-3xl);
+}
+
+.text {
+  max-width: 28rem;
+  font-size: var(--text-lg);
+  line-height: 1.4;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-8);
+  margin-top: auto;
+  padding-top: var(--space-6);
+}
+
+@media (min-width: 64rem) {
+  .ask {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+  }
+
+  .half {
+    min-height: 34rem;
+    padding-block: var(--space-24) var(--space-16);
+  }
+
+  .half:first-child {
+    padding-right: var(--space-12);
+  }
+
+  .half:last-child {
+    padding-left: var(--space-12);
+  }
+}

@@ -1,0 +1,84 @@
+/* A raised shutter with the light wall under it. The number fits any screen without scrolling. */
+.wall {
+  display: flex;
+  flex-direction: column;
+  min-height: min(100svh, 56rem);
+}
+
+.shutter {
+  flex: 1 0 calc(var(--nav-height) + 1rem);
+  border-bottom: 2px solid var(--copper-500);
+  background: repeating-linear-gradient(
+    to top,
+    var(--navy-900) 0 0.125rem,
+    var(--navy-800) 0.125rem 1.5rem
+  );
+}
+
+.content {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding-block: var(--space-6);
+}
+
+.heading {
+  font-size: var(--text-2xl);
+}
+
+.number {
+  display: block;
+  width: fit-content;
+  /* A digit has more space beside it than the letters above, so this lines them up. */
+  margin: var(--space-3) 0 0 -0.03em;
+  /* Leaves room for visitors who set wider letters. */
+  font-size: min(31vw, 17svh);
+  line-height: 0.86;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+
+.number span {
+  display: block;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-8);
+}
+
+@media (max-width: 39.99rem) {
+  .actions > :first-child {
+    width: 100%;
+  }
+}
+
+/* Wide enough for the number on one line. A tall tablet keeps the three rows. */
+@media (min-aspect-ratio: 5/4) {
+  .content {
+    flex-grow: 0;
+    gap: 9svh;
+    padding-block: 5svh 9svh;
+  }
+
+  .number {
+    font-size: min(11.6vw, 12rem);
+    line-height: 1;
+  }
+
+  .number span {
+    display: inline;
+  }
+}
+
+@media (hover: hover) {
+  .number:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 0.05em;
+    text-underline-offset: 0.12em;
+  }
+}

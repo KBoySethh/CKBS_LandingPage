@@ -1,0 +1,55 @@
+.section {
+  display: grid;
+}
+
+.text {
+  display: grid;
+  gap: var(--space-8);
+  padding: var(--space-section) var(--gutter);
+}
+
+.text h2 {
+  font-size: var(--text-3xl);
+}
+
+.address {
+  max-width: 24ch;
+  color: var(--color-heading);
+  font-size: var(--text-2xl);
+  font-style: normal;
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-snug);
+  text-wrap: balance;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-8);
+}
+
+/* Upright, but never taller than the screen of a tablet or a phone on its side. */
+.street {
+  height: 125vw;
+  max-height: 70svh;
+}
+
+@media (min-width: 64rem) {
+  .section {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+
+  /* As tall as the text beside it. */
+  .street {
+    height: auto;
+    min-height: 44rem;
+    max-height: none;
+  }
+
+  .text {
+    align-content: end;
+    padding-left: var(--edge);
+    padding-right: var(--space-24);
+  }
+}

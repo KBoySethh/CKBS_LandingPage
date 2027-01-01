@@ -1,0 +1,83 @@
+.section {
+  display: grid;
+  gap: var(--space-16) 0;
+  padding-bottom: var(--space-section);
+}
+
+.showroom {
+  aspect-ratio: 4 / 3;
+}
+
+.text,
+.mission {
+  display: grid;
+  gap: var(--space-6);
+  padding-inline: var(--gutter);
+}
+
+.title {
+  font-size: var(--text-3xl);
+}
+
+.founded {
+  color: var(--color-heading);
+  font-size: var(--text-lg);
+}
+
+.workshop {
+  width: 68%;
+  margin-left: var(--gutter);
+}
+
+.upright {
+  aspect-ratio: 4 / 5;
+}
+
+.delivery {
+  aspect-ratio: 3 / 2;
+  margin-left: 20%;
+}
+
+.quote {
+  color: var(--color-heading);
+  font-size: var(--text-xl);
+  line-height: 1.4;
+}
+
+@media (min-width: 64rem) {
+  .section {
+    --gap: 1.5rem;
+    /* Twelve columns with the edges of the screen outside them, so column 1 starts at line 2 */
+    grid-template-columns:
+      calc(var(--edge) - var(--gap)) repeat(12, minmax(0, 1fr)) calc(var(--edge) - var(--gap));
+    gap: var(--space-section) var(--gap);
+  }
+
+  .showroom {
+    grid-column: 1 / 9;
+    aspect-ratio: 16 / 11;
+  }
+
+  .text {
+    grid-column: 9 / 14;
+    align-self: end;
+    padding: 0 0 0 var(--space-6);
+  }
+
+  .workshop {
+    grid-column: 3 / 7;
+    grid-row: 2 / span 2;
+    width: auto;
+    margin: var(--space-24) 0 0;
+  }
+
+  .delivery {
+    grid-column: 8 / -1;
+    margin: 0;
+  }
+
+  .mission {
+    grid-column: 8 / 14;
+    padding: 0;
+  }
+}

@@ -1,0 +1,392 @@
+/*
+ * The composition of the hall. The canvas measures .light, .machine and .row, so the values here
+ * place both the CSS version and the 3D one.
+ */
+.story {
+  --headline: min(13.6vw, 13svh);
+  --headline-top: calc(var(--nav-height) + 7svh);
+  --light-top: calc(var(--nav-height) + 5svh);
+  /* The text under the machine needs 16.5rem. */
+  --feet: min(69svh, 100svh - 16.5rem);
+  --floor-line: calc(var(--feet) - 8svh);
+  --machine-x: 54%;
+  --machine-height: calc(var(--feet) - var(--headline-top) - 1.76 * var(--headline));
+  /* Same as SLAT and BAR in three/hall/mountHall.ts */
+  --slat: 3lvh;
+  --bar: 0.45lvh;
+
+  position: relative;
+  isolation: isolate;
+}
+
+@media (min-aspect-ratio: 1/1) {
+  .story {
+    /* "equipment." is 7.3 wide, and the cover reaches 0.8 to the left of the machine. */
+    --headline: min(19.5svh, (83vw - var(--edge)) / 8.1);
+    --headline-top: calc(var(--floor-line) - 1.97 * var(--headline));
+    --light-top: calc(var(--nav-height) + 7svh);
+    --floor-line: 72svh;
+    --feet: 90svh;
+    --machine-x: calc(var(--edge) + 8.1 * var(--headline));
+    --machine-height: min(69svh, 44vw);
+  }
+}
+
+/* A phone on its side. */
+@media (min-aspect-ratio: 1/1) and (max-height: 32rem) {
+  .story {
+    --headline: 15.5svh;
+    --machine-x: 76%;
+    --light-top: calc(var(--nav-height) + 3svh);
+    --floor-line: 61svh;
+  }
+}
+
+/* Two sticky layers, one behind the headline and one in front of it. */
+.track {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.back {
+  z-index: 0;
+}
+
+.front {
+  z-index: 2;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  height: 100lvh;
+  overflow: hidden;
+}
+
+.back .stage {
+  background: radial-gradient(55% 40% at 50% 38%, var(--blue-stage-glow) 0%, var(--blue-stage) 100%);
+}
+
+.light {
+  position: absolute;
+  inset: var(--light-top) 0 auto;
+  height: calc(var(--floor-line) - var(--light-top));
+}
+
+.slats {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--floor-line);
+  border-bottom: var(--bar) solid var(--copper-500);
+  background: repeating-linear-gradient(
+    to top,
+    var(--navy-950) 0 calc(var(--slat) * 0.12),
+    var(--navy-800) calc(var(--slat) * 0.12),
+    var(--navy-900) var(--slat)
+  );
+  /* Open: only the last slats are still in view. */
+  transform: translateY(calc(var(--light-top) - var(--floor-line)));
+}
+
+.floor {
+  position: absolute;
+  inset: var(--floor-line) 0 0;
+  background: var(--navy-950);
+}
+
+/* Light from the wall. Close to what the floor shader in three/hall/room.ts draws. */
+.floor::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#14429e, #0d2c6e 12%, #081d4a 30%, #05112e 65%, var(--navy-950));
+}
+
+/* The size of the machine itself, --tall metres high. Its picture is a larger window around it. */
+.machine {
+  --metre: calc(var(--machine-height) / var(--tall));
+
+  position: absolute;
+  top: calc(var(--feet) - var(--machine-height));
+  left: var(--machine-x);
+  width: calc(var(--machine-height) * 0.7);
+  height: var(--machine-height);
+  transform: translateX(-50%);
+}
+
+/* The ordinary picture of the machine, darkened: the light is behind it. */
+.silhouette {
+  position: absolute;
+  bottom: calc(var(--window) * var(--floor) * var(--metre) * -1);
+  left: 50%;
+  width: auto;
+  max-width: none;
+  height: calc(var(--window) * var(--metre));
+  filter: brightness(0.27) saturate(2) drop-shadow(0 0 1px var(--glow-300));
+  transform: translateX(-50%);
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+[data-view='live'] .canvas {
+  opacity: 1;
+  transition: opacity 500ms;
+}
+
+[data-view='live'] :is(.set, .silhouette) {
+  visibility: hidden;
+  transition: visibility 0s 500ms;
+}
+
+/* The one planned moment of this page: the shutter goes up and the light comes on. */
+@media (prefers-reduced-motion: no-preference) {
+  .slats {
+    animation: open 1300ms var(--ease-shutter) 150ms backwards;
+  }
+
+  .floor::before {
+    animation: light 1300ms var(--ease-shutter) 150ms backwards;
+  }
+
+  .silhouette {
+    animation: appear 1300ms var(--ease-shutter) 150ms backwards;
+  }
+}
+
+@keyframes open {
+  from {
+    transform: translateY(-0.6svh);
+  }
+}
+
+@keyframes light {
+  from {
+    opacity: 0.12;
+  }
+}
+
+@keyframes appear {
+  from {
+    filter: brightness(0.12);
+  }
+}
+
+.arrival {
+  position: relative;
+  height: 100svh;
+}
+
+.headline {
+  position: relative;
+  z-index: 1;
+  padding-top: var(--headline-top);
+  font-size: var(--headline);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  /* Two lines on every screen. The margin ends at the edge of the screen: only for visitors who set
+     wider letters does the long word not fit, and then it breaks. */
+  max-width: 8em;
+  margin-right: calc(-1 * var(--edge));
+  overflow-wrap: break-word;
+}
+
+.welcome {
+  /* The usual pale blue is too close to the light wall. */
+  --color-focus: var(--white);
+
+  position: absolute;
+  z-index: 3;
+  right: var(--edge);
+  bottom: max(var(--space-6), 4svh);
+  left: var(--edge);
+}
+
+.lead {
+  max-width: none;
+  color: var(--color-heading);
+  font-family: var(--font-display);
+  font-size: clamp(1.1875rem, 0.9rem + 1.3vw, 2.25rem);
+  line-height: var(--leading-snug);
+  letter-spacing: -0.01em;
+}
+
+.actions {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.first {
+  --button-bg: var(--white);
+  --button-text: var(--navy-950);
+  --button-fill: var(--navy-950);
+  --button-fill-text: var(--white);
+}
+
+.second {
+  --button-bg: rgb(2 6 23 / 0.6);
+  box-shadow: inset 0 0 0 2px rgb(120 194 255 / 0.55);
+}
+
+.lineup {
+  position: relative;
+  z-index: 3;
+}
+
+/* Keyboard focus can return here after the camera has left. */
+:is(.welcome, .lineupScreen):focus-within {
+  opacity: 1 !important;
+}
+
+.lineupScreen {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100svh;
+}
+
+.row {
+  flex: 1;
+  min-height: 0;
+  margin: calc(var(--nav-height) + 7svh) 0 9svh;
+}
+
+.caption {
+  padding-bottom: max(var(--space-6), 4svh);
+}
+
+.captionTitle {
+  font-size: var(--text-2xl);
+}
+
+.captionText {
+  max-width: 32rem;
+  margin-block: var(--space-3) var(--space-4);
+}
+
+/* The margin holds the second shot. The height is the way into the light. */
+.push {
+  height: 90svh;
+  margin-top: 45svh;
+}
+
+@media (min-width: 40rem) {
+  .actions {
+    display: flex;
+  }
+}
+
+@media (min-width: 64rem) {
+  .row {
+    margin: 15svh 8vw 9svh;
+  }
+
+  .push {
+    height: 110svh;
+  }
+
+  .caption {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: var(--space-12);
+    align-items: start;
+  }
+
+  .captionText {
+    margin-top: 0;
+  }
+}
+
+@media (min-aspect-ratio: 1/1) and (max-height: 32rem) {
+  .lead {
+    font-size: 1.25rem;
+  }
+
+  .actions,
+  .captionText {
+    margin-block: var(--space-2);
+  }
+
+  .row {
+    margin: 8svh 0 6svh;
+  }
+
+  .captionTitle {
+    font-size: var(--text-xl);
+  }
+}
+
+/*
+ * A page zoomed to 300% or more, where only a few lines fit on the screen. The text comes first, one
+ * line after the other, and there is no canvas. Same query as TINY in Story.tsx.
+ */
+@media (max-width: 39.99rem) and (max-height: 22rem) {
+  .arrival {
+    height: auto;
+    min-height: 100svh;
+    padding-bottom: var(--space-6);
+  }
+
+  .headline {
+    padding-top: calc(var(--nav-height) + var(--space-6));
+    font-size: 2.5rem;
+  }
+
+  .welcome {
+    position: relative;
+    inset: auto;
+    margin-top: var(--space-6);
+  }
+
+  .front {
+    display: none;
+  }
+}
+
+/* Without the canvas: two ordinary screens, each with its own piece of the hall. */
+.story[data-view='still'] .track {
+  inset: 0 0 auto;
+}
+
+.story[data-view='still'] .stage {
+  position: relative;
+  height: 100svh;
+}
+
+.story[data-view='still'] .push {
+  display: none;
+}
+
+.story[data-view='still'] .lineupScreen {
+  position: relative;
+  height: auto;
+  background: linear-gradient(
+    var(--navy-900) 0 6rem,
+    var(--copper-500) 6rem 6.25rem,
+    var(--blue-stage) 6.25rem calc(6.25rem + 32vw),
+    var(--navy-800) calc(6.25rem + 32vw),
+    var(--navy-950) calc(6.25rem + 32vw + 24rem)
+  );
+}
+
+.story[data-view='still'] .row {
+  --metre: 21vw;
+
+  display: flex;
+  flex: none;
+  align-items: flex-end;
+  justify-content: center;
+  height: 36vw;
+  margin: 8rem 0 7vw;
+}
+
+/* A still has empty space around the machine. */
+.window {
+  margin-inline: calc(var(--metre) * -0.35);
+}

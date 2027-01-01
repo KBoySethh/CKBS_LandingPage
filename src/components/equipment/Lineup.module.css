@@ -1,0 +1,174 @@
+.hall {
+  --wall-height: clamp(19rem, 100svh - 30rem, 30rem);
+  --bay: max(56vw, min(84vw, 26rem));
+  /* As large as the wall allows, while a cover 1.6 m wide still fits its bay. */
+  --metre: min(var(--wall-height) * 0.88 / var(--tallest), var(--bay) / 1.6);
+
+  padding-top: calc(var(--nav-height) + var(--space-8));
+  overflow: clip;
+}
+
+.head {
+  position: relative;
+  z-index: 1;
+  padding-bottom: var(--space-8);
+}
+
+.title {
+  font-size: var(--text-4xl);
+}
+
+.intro {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+/* Under 64rem the row scrolls sideways. A bay is wider than half the screen, so one is always in the middle. */
+.row {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: var(--glow-300) var(--navy-900);
+}
+
+/* A finger needs no scrollbar, a mouse does. */
+@media (pointer: coarse) {
+  .row {
+    scrollbar-width: none;
+  }
+}
+
+.bay {
+  flex: 0 0 var(--bay);
+  min-width: 0;
+  scroll-snap-align: center;
+}
+
+.bay:only-child {
+  flex-basis: 100%;
+}
+
+.link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  text-decoration: none;
+}
+
+.link:focus-visible {
+  --color-focus: var(--white);
+
+  outline-offset: -6px;
+}
+
+.stand {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: var(--wall-height);
+}
+
+/* The dark wall, and the light that comes up from the floor behind the machine. */
+.wall {
+  position: absolute;
+  inset: 0;
+  border-right: 1px solid var(--color-line);
+}
+
+.wall::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(80% 70% at 50% 62%, var(--blue-stage-glow) 0%, var(--blue-stage) 100%);
+  clip-path: inset(100% 0 0 0);
+}
+
+.bay:last-child .wall {
+  border-right: 0;
+}
+
+.bay[data-lit] .wall::before {
+  clip-path: inset(0);
+}
+
+.machine {
+  position: relative;
+  z-index: 1;
+  filter: brightness(0.6);
+}
+
+.bay[data-lit] .machine {
+  filter: brightness(1);
+}
+
+/* The floor. A machine is deeper than the wall it stands against, so its front edge covers the top. */
+.plate {
+  flex: 1;
+  padding: calc(var(--metre) * 0.2 + var(--space-6)) var(--gutter) var(--space-12);
+  border-top: 2px solid var(--color-line);
+  background: var(--navy-900);
+}
+
+.bay[data-lit] .plate {
+  border-color: var(--copper-500);
+  background: var(--navy-800);
+}
+
+.name {
+  font-size: var(--text-xl);
+}
+
+.summary {
+  max-width: 24rem;
+  margin-top: var(--space-3);
+  color: var(--color-text);
+}
+
+@media (min-width: 64rem) {
+  .hall {
+    --wall-height: clamp(20rem, 100svh - 31rem, 44rem);
+    --bay: calc(100vw / var(--per-row));
+  }
+
+  .row {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+
+  .bay {
+    flex: 1 0 calc(100% / var(--per-row));
+  }
+
+  /* Stays on the first wall. */
+  .intro {
+    max-width: calc(var(--bay) - var(--edge) - var(--space-6));
+  }
+
+  /* With a single row the walls go all the way up, behind the headline. */
+  .hall[data-one-row] .wall {
+    top: -40rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wall::before {
+    transition: clip-path 700ms var(--ease-shutter);
+  }
+
+  .machine,
+  .plate {
+    transition:
+      filter 500ms var(--ease-out),
+      border-color 500ms var(--ease-out),
+      background-color 500ms var(--ease-out);
+  }
+
+  /* The first light comes on as the page opens. */
+  @starting-style {
+    .bay[data-lit] .wall::before {
+      clip-path: inset(100% 0 0 0);
+    }
+  }
+}

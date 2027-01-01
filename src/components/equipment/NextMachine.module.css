@@ -1,0 +1,82 @@
+.next {
+  --wall-height: clamp(18rem, min(56svh, 100vw), 34rem);
+  --metre: min(var(--wall-height) * 0.86 / var(--tallest), 100vw / 1.6);
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow: clip;
+  text-decoration: none;
+}
+
+.next:focus-visible {
+  --color-focus: var(--white);
+
+  outline-offset: -6px;
+}
+
+.name {
+  padding: var(--space-16) var(--edge) var(--space-8);
+  font-size: var(--text-3xl);
+  overflow-wrap: break-word;
+}
+
+.stand {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: var(--wall-height);
+  isolation: isolate;
+}
+
+/* The light wall. Visitors with a mouse switch it on by pointing at the link. */
+.stand::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(75% 70% at 50% 60%, var(--blue-stage-glow) 0%, var(--blue-stage) 100%);
+}
+
+.floor {
+  height: calc(var(--metre) * 0.2 + var(--space-8));
+  border-top: 2px solid var(--copper-500);
+  background: var(--navy-900);
+}
+
+@media (min-width: 64rem) {
+  .next {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    padding-top: var(--space-16);
+  }
+
+  .name {
+    align-self: end;
+    padding: 0 var(--space-8) var(--space-12) var(--edge);
+  }
+
+  .floor {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (hover: hover) {
+  .next:not(:hover, :focus-visible) .stand::before {
+    clip-path: inset(100% 0 0 0);
+  }
+
+  .next:not(:hover, :focus-visible) .floor {
+    border-color: var(--color-line);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stand::before {
+    transition: clip-path 700ms var(--ease-shutter);
+  }
+
+  .floor {
+    transition: border-color 500ms var(--ease-out);
+  }
+}

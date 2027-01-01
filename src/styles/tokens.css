@@ -1,0 +1,128 @@
+/*
+ * Design tokens. Navy, electric blue and thin copper come from CKBS's own posters.
+ *
+ * Breakpoints cannot be CSS variables, so write them literally in media queries:
+ *   40rem (640px)   large phones and up
+ *   64rem (1024px)  desktop layout. Must match MEDIA in animations/gsapConfig.ts
+ *   90rem (1440px)  wide screens
+ */
+:root {
+  /* Brand colours — nocturnal hall, cobalt pedestals, stage sapphire & circuit copper */
+  --navy-950: #020617; /* hall: abyss midnight */
+  --navy-900: #06112e; /* navy: deep nocturnal indigo */
+  --navy-800: #0b1f4d; /* pedestal: deep cobalt block */
+  --blue-stage: #0f3278; /* blue surface: illuminated stage sapphire */
+  --blue-stage-glow: #1648ad; /* stage light core */
+  --blue-700: #123d94;
+  --blue-500: #1864f8; /* electric blue interactive fill & light spill */
+  --glow-300: #78c2ff; /* ice-cyan glow & focus ring */
+  --copper-300: #ff8a52; /* live copper-orange on dark */
+  --copper-500: #f06423; /* thin circuit copper-orange lines & shutter bar */
+  --white: #ffffff;
+
+  /* Typography. Special Gothic Expanded One has a single, heavy weight. */
+  --font-body: 'Special Gothic', 'Noto Sans Khmer', 'Khmer OS', 'PingFang SC', 'Microsoft YaHei',
+    'Noto Sans SC', system-ui, sans-serif;
+  --font-display: 'Special Gothic Expanded One', 'Noto Sans Khmer', 'PingFang SC', 'Microsoft YaHei',
+    'Arial Black', sans-serif;
+  --weight-medium: 500;
+  --weight-bold: 650;
+
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: clamp(1.1875rem, 1.1rem + 0.4vw, 1.4375rem);
+  /* Headline sizes. The letters are wide, so these are smaller than they look. */
+  --text-xl: clamp(1.25rem, 1.12rem + 0.6vw, 1.75rem);
+  --text-2xl: clamp(1.75rem, 1.3rem + 2vw, 3.25rem);
+  --text-3xl: clamp(2.125rem, 1.35rem + 3.4vw, 5rem);
+  --text-4xl: clamp(2.5rem, 1.2rem + 5.6vw, 7.75rem);
+
+  --leading-display: 0.98;
+  --leading-snug: 1.15;
+  --leading-body: 1.55;
+  /* Khmer stacks marks above and below the line and clips at Latin heading values. */
+  --leading-khmer: 1.8;
+  --leading-khmer-heading: 1.5;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+  --space-section: clamp(5rem, 3.5rem + 6vw, 10rem);
+  --gutter: clamp(1.25rem, 0.6rem + 2.6vw, 3.5rem);
+  --nav-height: 4.5rem;
+
+  /* Widths */
+  --width-text: 36rem;
+  --width-content: 96rem;
+  /* Space between the content and the edge of the screen. Pull an element by minus this to bleed. */
+  --edge: max(var(--gutter), calc((100vw - var(--width-content)) / 2));
+
+  /* Buttons and small plates. Large blocks of colour and photos keep square corners. */
+  --radius-plate: 0.25rem;
+
+  /* Layers */
+  --z-menu: 35;
+  --z-header: 45;
+  --z-skip: 50;
+
+  /* Motion. Same values as DURATION and EASE in animations/gsapConfig.ts */
+  --duration-fast: 180ms;
+  --duration-shutter: 950ms;
+  --ease-out: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --ease-shutter: cubic-bezier(0.7, 0, 0.15, 1);
+}
+
+/*
+ * Surfaces. Put data-surface on a section and its text, lines, buttons and focus rings follow.
+ * Components use the roles below, not the brand colours above.
+ */
+:root,
+[data-surface='hall'],
+[data-surface='navy'],
+[data-surface='pedestal'] {
+  --color-bg: var(--navy-950);
+  --color-heading: var(--white);
+  --color-text: #dce7ff;
+  --color-muted: #95add9;
+  --color-line: rgb(120 194 255 / 0.22);
+  --color-live: var(--copper-300);
+  --color-focus: var(--glow-300);
+  --button-bg: var(--blue-500);
+  --button-text: var(--white);
+  --button-fill: var(--white);
+  --button-fill-text: var(--navy-950);
+}
+
+[data-surface='navy'] {
+  --color-bg: var(--navy-900);
+  --color-muted: #9bb2de;
+  --color-line: rgb(120 194 255 / 0.24);
+}
+
+[data-surface='pedestal'] {
+  --color-bg: var(--navy-800);
+  --color-text: #e3edff;
+  --color-muted: #a7bee8;
+  --color-line: rgb(136 204 255 / 0.26);
+}
+
+[data-surface='blue'] {
+  --color-bg: var(--blue-stage);
+  --color-heading: var(--white);
+  --color-text: #eef4ff;
+  --color-muted: #c2d5fc;
+  --color-line: rgb(168 216 255 / 0.32);
+  --color-live: var(--copper-300);
+  --color-focus: var(--white);
+  --button-bg: var(--white);
+  --button-text: var(--navy-950);
+  --button-fill: var(--navy-950);
+  --button-fill-text: var(--white);
+}

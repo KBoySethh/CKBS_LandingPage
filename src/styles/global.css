@@ -1,0 +1,233 @@
+@font-face {
+  font-family: 'Special Gothic Expanded One';
+  src: url('../assets/fonts/special-gothic-expanded-latin.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Special Gothic';
+  src: url('../assets/fonts/special-gothic-latin-var.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+/* Downloaded only when the page contains Khmer. */
+@font-face {
+  font-family: 'Noto Sans Khmer';
+  src: url('../assets/fonts/noto-sans-khmer-var.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+1780-17FF, U+19E0-19FF, U+200B-200D, U+25CC;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--nav-height) + 1rem);
+  color-scheme: dark;
+  background: var(--navy-950);
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+[data-surface] {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+/* Parallax layers and full-width pictures may reach past the side of the page. */
+main {
+  position: relative;
+  overflow-x: clip;
+}
+
+/* Receives focus only from a skip link or a page change, to move the reading position. */
+[tabindex='-1']:focus {
+  outline: none;
+}
+
+img,
+picture,
+svg,
+canvas,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+img,
+video {
+  height: auto;
+}
+
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--color-heading);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-synthesis: none;
+  line-height: var(--leading-display);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h3 {
+  line-height: var(--leading-snug);
+  letter-spacing: -0.01em;
+}
+
+p {
+  max-width: var(--width-text);
+  text-wrap: pretty;
+}
+
+/* Letter-spacing pulls Khmer clusters apart, so it is always reset. */
+:lang(km) {
+  letter-spacing: 0;
+  line-height: var(--leading-khmer);
+}
+
+:is(h1, h2, h3):lang(km) {
+  font-weight: 800;
+  line-height: var(--leading-khmer-heading);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.container {
+  width: 100%;
+  padding-inline: var(--edge);
+}
+
+.section {
+  padding-block: var(--space-section);
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--color-heading);
+  font-weight: var(--weight-medium);
+  text-decoration-color: var(--color-live);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+
+@media (hover: hover) {
+  .text-link:hover {
+    text-decoration-thickness: 4px;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: var(--z-skip);
+  top: var(--space-3);
+  left: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--white);
+  color: var(--navy-950);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/*
+ * Changing page: the old page is raised like a shutter and the new one stands behind it.
+ *
+ * <ViewTransition> in root.tsx starts it, but it names <main>, which can be many screens tall and
+ * scrolled. Removing that name leaves the picture of the whole screen (root) to animate. The header
+ * and the menu have names of their own, so they stay in front.
+ */
+main {
+  view-transition-name: none !important;
+}
+
+/* Leaving through the open menu: the menu itself is the shutter, so the old page is left out. */
+html:has(#menu[data-open='true']) {
+  view-transition-name: none !important;
+}
+
+/* Lets clicks through while the page changes. */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(*),
+::view-transition-new(*) {
+  animation: none;
+}
+
+::view-transition-old(*) {
+  display: none;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+  display: block;
+  box-shadow: 0 3px var(--copper-500);
+  animation: raise-shutter 620ms var(--ease-shutter) both;
+}
+
+@keyframes raise-shutter {
+  to {
+    transform: translateY(calc(-100% - 3px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root) {
+    display: none;
+  }
+}

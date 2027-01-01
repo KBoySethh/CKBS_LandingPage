@@ -1,0 +1,75 @@
+.support {
+  position: relative;
+  /* Covers the hairline a browser can leave between two blocks at a fractional scroll position. */
+  margin-top: -2px;
+  padding-block: var(--space-16) var(--space-section);
+}
+
+.title {
+  max-width: 10.5em;
+  font-size: var(--text-4xl);
+}
+
+.list {
+  margin-top: clamp(2.5rem, 6vw, 6rem);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.item {
+  padding-block: var(--space-6);
+  border-top: 1px solid var(--color-line);
+}
+
+.name {
+  font-size: var(--text-2xl);
+  text-wrap: balance;
+}
+
+.text {
+  margin-top: var(--space-2);
+  font-size: var(--text-lg);
+  line-height: 1.4;
+}
+
+.more {
+  margin-top: var(--space-12);
+}
+
+@media (min-width: 64rem) {
+  /* The heading comes up over the end of the hall, so the screen is never only blue. The colour starts
+     where the hall ends. */
+  .support {
+    margin-top: -20svh;
+    background: linear-gradient(transparent calc(20svh - 2px), var(--color-bg) 0);
+  }
+
+  /* Without the canvas the hall ends with text. */
+  [data-view='still'] + .support {
+    margin-top: 0;
+    background: var(--color-bg);
+  }
+
+  .item {
+    display: grid;
+    grid-template-columns: 7fr 4fr;
+    gap: var(--space-12);
+    align-items: baseline;
+    padding-block: clamp(1.75rem, 2.6vw, 2.75rem);
+  }
+
+  .text {
+    margin-top: 0;
+  }
+
+  /* Lines up with the text column. */
+  .more {
+    display: grid;
+    grid-template-columns: 7fr 4fr;
+    gap: var(--space-12);
+  }
+
+  .more > * {
+    grid-column: 2;
+    justify-self: start;
+  }
+}

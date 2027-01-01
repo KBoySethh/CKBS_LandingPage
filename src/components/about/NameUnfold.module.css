@@ -1,0 +1,205 @@
+/*
+ * --drop: 0 = the initials stand huge and side by side, 1 = each is on its own line at text size.
+ * --pull: 0 = only the initials, 1 = they have slid to the left edge and the words are open.
+ * Without motion, without a script or on a very low screen, the name simply stands open.
+ *
+ * All numbers without a unit are ems of the headline font, measured from its letters.
+ */
+.section {
+  --at-drop: 1;
+  --at-pull: 1;
+  --pitch: 0.98;
+  /* The widest line on a phone is "Cambodian" */
+  --size: min(calc((100vw - 2 * var(--edge)) / 6.5), max(2.5rem, calc((100svh - 17rem) / 5.9)));
+  --big: 3.85;
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-8);
+  min-height: 100svh;
+  padding-block: calc(var(--nav-height) + var(--space-6)) var(--space-8);
+}
+
+.lead {
+  order: -1;
+  max-width: 24rem;
+  font-size: 1.5rem;
+  font-weight: var(--weight-medium);
+  line-height: 1.3;
+}
+
+.name {
+  font-size: var(--size);
+  line-height: var(--pitch);
+  white-space: nowrap;
+}
+
+.lines {
+  display: block;
+}
+
+.line {
+  --open: clamp(0, var(--at-pull) * 1.45 - var(--i) * 0.15, 1);
+  display: flex;
+  align-items: baseline;
+  transform: translate(
+    calc(var(--from-x, 0) * var(--big) * (1 - var(--open)) * 1em),
+    calc(var(--from-y, 0) * (1 - var(--at-drop)) * 1em)
+  );
+}
+
+.initial {
+  /* On the baseline, and in by the empty space the font leaves before a letter */
+  transform-origin: 0.04em 0.84em;
+  transform: scale(calc(1 + (var(--big) - 1) * (1 - var(--at-drop))));
+}
+
+.rest {
+  /* 1em further than its own width, because "Equipment" and "Co., Ltd" hang out to the left on a phone */
+  clip-path: inset(-0.1em calc((1 - var(--open)) * (100% + 1em)) -0.3em -1em);
+}
+
+.others {
+  display: block;
+}
+
+/* Two by two on a phone: C K over B S. */
+.line:nth-child(1) {
+  --from-y: 1.75;
+}
+
+.line:nth-child(2) {
+  --from-x: 0.87;
+  --from-y: 0.77;
+}
+
+.line:nth-child(3) {
+  --from-y: 2.94;
+}
+
+.line:nth-child(4) {
+  --from-x: 0.87;
+  --from-y: 0.98;
+}
+
+.line:nth-child(3) .others {
+  margin-left: -0.8em;
+}
+
+.line:nth-child(4) .others {
+  margin-left: -0.815em;
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-height: 34rem) {
+  .section {
+    --at-drop: var(--drop, 0);
+    --at-pull: var(--pull, 0);
+    height: 190svh;
+  }
+
+  .stage {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+  }
+
+  .initial {
+    animation: raise 900ms var(--ease-shutter) calc(120ms + var(--i) * 90ms) backwards;
+  }
+}
+
+@keyframes raise {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 -10% 0);
+  }
+}
+
+@media (min-width: 64rem) {
+  .section {
+    /* The widest line is now "Beauty Equipment", as wide as the four big initials together */
+    --size: min(calc((100vw - 2 * var(--edge)) / 10.6), calc((100svh - var(--nav-height) - 4.5rem) / 3.95));
+    --big: 3.24;
+  }
+
+  .lead {
+    /* Starts where "Cambodian" ends, so the two never meet */
+    max-width: none;
+    margin-left: calc(var(--size) * 6.9);
+    font-size: clamp(1.375rem, 0.7rem + 1.05vw, 2rem);
+    line-height: 1.25;
+  }
+
+  .stage {
+    position: relative;
+    display: block;
+    padding-top: calc(var(--nav-height) + var(--space-12));
+  }
+
+  .name {
+    position: absolute;
+    bottom: var(--space-6);
+  }
+
+  .line:nth-child(n) .others {
+    display: inline;
+    margin-left: 0;
+  }
+
+  .line:nth-child(1) {
+    --from-y: 2.94;
+  }
+
+  .line:nth-child(2) {
+    --from-x: 0.882;
+    --from-y: 1.96;
+  }
+
+  .line:nth-child(3) {
+    --from-x: 1.678;
+    --from-y: 0.98;
+  }
+
+  .line:nth-child(4) {
+    --from-x: 2.477;
+    --from-y: 0;
+  }
+}
+
+/* A phone on its side: the four lines of the desktop, with the sentence below them. */
+@media (max-width: 63.99rem) and (min-aspect-ratio: 1/1) and (max-height: 34rem) {
+  .section {
+    --size: min(calc((100vw - 2 * var(--edge)) / 10.6), calc((100svh - var(--nav-height) - 6rem) / 3.95));
+  }
+
+  .stage {
+    gap: var(--space-4);
+    padding-block: calc(var(--nav-height) + var(--space-4)) var(--space-4);
+  }
+
+  .lead {
+    order: 1;
+    max-width: none;
+    font-size: var(--text-base);
+  }
+
+  .line:nth-child(n) .others {
+    display: inline;
+    margin-left: 0;
+  }
+}
+
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) and (scripting: enabled) and (min-height: 34rem) {
+  .section {
+    height: 230svh;
+  }
+
+  .stage {
+    position: sticky;
+  }
+}

@@ -1,0 +1,174 @@
+.title {
+  font-size: var(--text-3xl);
+}
+
+.uses {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.use {
+  max-width: none;
+  color: var(--color-heading);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-snug);
+  letter-spacing: -0.01em;
+}
+
+/* Photos cover the page edge to edge. The first and fourth of every four are the wide ones. */
+.photos {
+  display: grid;
+}
+
+.photos > li {
+  position: relative;
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* One low row while the photos are missing: two by two on a phone. */
+.slots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.slot {
+  min-height: 100%;
+  aspect-ratio: 1;
+  padding: var(--space-3);
+}
+
+.video {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.video .screen {
+  width: 100%;
+  min-height: 0;
+  aspect-ratio: 16 / 9;
+  background-color: var(--navy-900);
+}
+
+.facts {
+  display: grid;
+  gap: var(--space-16);
+}
+
+.waiting {
+  margin-top: var(--space-4);
+}
+
+.table {
+  width: 100%;
+  margin-top: var(--space-8);
+  border-collapse: collapse;
+  font-size: var(--text-lg);
+  line-height: 1.4;
+}
+
+.table tr {
+  border-top: 1px solid var(--color-line);
+}
+
+.table tr:last-child {
+  border-bottom: 1px solid var(--color-line);
+}
+
+.table :is(th, td) {
+  padding: var(--space-4) 0;
+  text-align: left;
+  vertical-align: top;
+}
+
+.table th {
+  width: 42%;
+  padding-right: var(--space-2);
+  color: var(--color-heading);
+  font-weight: var(--weight-bold);
+}
+
+.box {
+  display: flex;
+  flex-direction: column;
+}
+
+.boxList {
+  flex: 1;
+  margin-top: var(--space-8);
+  font-size: var(--text-lg);
+}
+
+.boxList li {
+  padding-block: var(--space-4);
+  border-top: 1px solid var(--color-line);
+  line-height: 1.4;
+}
+
+@media (max-width: 63.99rem) {
+  .photos {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .photos > li {
+    aspect-ratio: 4 / 5;
+  }
+
+  .photos > :is(:nth-child(4n + 1), :nth-child(4n)),
+  .photos > :last-child:nth-child(4n + 2) {
+    grid-column: 1 / -1;
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media (min-width: 64rem) {
+  .uses {
+    grid-template-columns: 5fr 7fr;
+    gap: var(--space-16);
+    align-items: baseline;
+  }
+
+  .slots {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .slot {
+    aspect-ratio: 4 / 5;
+    padding: var(--space-6);
+  }
+
+  .photos {
+    grid-template-columns: repeat(12, 1fr);
+  }
+
+  .photos > li {
+    grid-column: span 5;
+  }
+
+  .photos > :is(:nth-child(4n + 1), :nth-child(4n)) {
+    grid-column: span 7;
+    aspect-ratio: 3 / 2;
+  }
+
+  .photos > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    aspect-ratio: 2 / 1;
+  }
+
+  .video {
+    grid-template-columns: 1fr 2fr;
+    gap: var(--space-16);
+  }
+
+  .facts {
+    grid-template-columns: 8fr 4fr;
+    gap: var(--space-24);
+  }
+}

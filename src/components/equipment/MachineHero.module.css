@@ -1,0 +1,99 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+}
+
+.words {
+  padding: calc(var(--nav-height) + var(--space-8)) var(--edge) var(--space-8);
+}
+
+.name {
+  margin-bottom: var(--space-4);
+  font-size: clamp(2.5rem, 1.4rem + 4.4vw, 5.5rem);
+  overflow-wrap: break-word;
+}
+
+.summary {
+  max-width: 28rem;
+  margin-top: var(--space-4);
+  font-size: var(--text-lg);
+}
+
+.ask {
+  margin-top: var(--space-8);
+}
+
+.missing {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  min-height: 80svh;
+}
+
+.stage {
+  --color-live: var(--copper-300);
+
+  position: relative;
+  background: none;
+}
+
+/* The light wall behind the machine. It is a layer of its own, so it can come on. */
+.stage::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(75% 68% at 50% 56%, var(--blue-stage-glow) 0%, var(--blue-stage) 100%);
+}
+
+.view {
+  width: 100%;
+  height: min(34rem, 118vw);
+}
+
+.photo {
+  object-fit: cover;
+}
+
+@media (min-width: 64rem) {
+  .hero {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    min-height: max(100svh, 40rem);
+  }
+
+  .words {
+    align-self: end;
+    padding-right: var(--space-8);
+    padding-bottom: var(--space-16);
+  }
+
+  /* Five of twelve columns. "Machine A" is 6.1 wide and stays on one line. */
+  .name {
+    font-size: min(5.5rem, calc((41.66vw - var(--edge) - 2rem) / 6.1));
+  }
+
+  .view {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+  }
+}
+
+/* The light comes up from the floor as the page opens. */
+@media (prefers-reduced-motion: no-preference) {
+  .stage::before,
+  .photo {
+    animation: light-up var(--duration-shutter) 250ms var(--ease-shutter) both;
+  }
+
+  @keyframes light-up {
+    from {
+      clip-path: inset(100% 0 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+}

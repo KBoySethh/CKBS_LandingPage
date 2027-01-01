@@ -1,0 +1,378 @@
+/* Registered, so the script reads the result of a calc() and not its text. */
+@property --anchor-x {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0.5;
+}
+
+@property --anchor-y {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0.4;
+}
+
+/* The page sets the size and may position the viewer, so these rules give way to its class. */
+:where(.viewer) {
+  position: relative;
+  min-height: 22rem;
+}
+
+.viewer {
+  /* The ring is copper everywhere, also on blue, where the usual colour for live things is white. */
+  --ring: var(--copper-300);
+
+  container-type: size;
+}
+
+/* Where a part ends up when the camera moves in on it, as shares of the width and height. */
+.stage,
+.panel {
+  --anchor-x: 0.5;
+  --anchor-y: 0.3;
+}
+
+.stage {
+  /* Space kept free above and below the machine. */
+  --head: 1.5rem;
+  --foot: 5.75rem;
+
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+
+/*
+ * The box of the still. One metre is as large as fits: the machine, the floor in front of it and the
+ * line of controls in the height, the whole ring in the width.
+ */
+.frame,
+.markers {
+  --metres-needed: (var(--tall) + var(--floor) * var(--high));
+  --room: (100cqh - var(--foot) - var(--head));
+  --metre: min(var(--room) / var(--metres-needed), 100cqw / 1.98);
+
+  position: absolute;
+  /* On a narrow screen there is height to spare. A third of it goes under the machine. */
+  bottom: calc(var(--foot) + (var(--room) - var(--metres-needed) * var(--metre)) / 3);
+  left: calc(50% - var(--wide) * var(--metre) / 2);
+  width: calc(var(--wide) * var(--metre));
+  height: calc(var(--high) * var(--metre));
+}
+
+.frame img {
+  width: 100%;
+  height: 100%;
+}
+
+.canvas,
+.turntable {
+  position: absolute;
+  inset: 0;
+}
+
+.canvas {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.stage[data-live] .canvas {
+  opacity: 1;
+}
+
+.stage[data-live] .frame img {
+  opacity: 0;
+}
+
+.stage[data-live] .turntable {
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.stage[data-live] .turntable:active {
+  cursor: grabbing;
+}
+
+.turntable:focus-visible {
+  outline-offset: -6px;
+}
+
+.markers {
+  pointer-events: none;
+}
+
+.marker {
+  position: absolute;
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: -1.375rem 0 0 -1.375rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+  place-items: center;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* A navy disc under the copper ring keeps it visible on the cloth and on every wall. */
+.marker::before,
+.marker::after {
+  content: '';
+  grid-area: 1 / 1;
+  border-radius: 50%;
+}
+
+.marker::before {
+  width: 1.625rem;
+  height: 1.625rem;
+  border: 2px solid var(--copper-300);
+  background: var(--navy-950);
+}
+
+.marker::after {
+  z-index: 1;
+  width: 0.4375rem;
+  height: 0.4375rem;
+  background: var(--copper-300);
+}
+
+.marker:focus-visible {
+  border-radius: 50%;
+  /* Navy on both sides, because the cloth is as pale as the ring. */
+  box-shadow:
+    0 0 0 3px var(--navy-950),
+    inset 0 0 0 3px var(--navy-950);
+  outline-offset: -2px;
+}
+
+.marker[aria-expanded='true']::before {
+  background: var(--copper-300);
+}
+
+.marker[aria-expanded='true']::after {
+  background: var(--navy-950);
+}
+
+.marker[data-behind]:not(:focus-visible, :hover) {
+  opacity: 0.35;
+}
+
+.stage[data-open] .marker[aria-expanded='false'] {
+  opacity: 0.35;
+}
+
+.leader {
+  display: none;
+}
+
+.foot {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 5.75rem;
+  padding: 0 var(--gutter) var(--space-3);
+  font-size: var(--text-sm);
+  line-height: 1.35;
+  text-align: center;
+  pointer-events: none;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  margin-bottom: auto;
+}
+
+/* As wide as its longest text, so the arrows stay where they are. */
+.middle {
+  display: flex;
+  justify-content: center;
+  width: 8.5rem;
+}
+
+.turn {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+  place-items: center;
+}
+
+/* An arrow head */
+.turn::before {
+  content: '';
+  width: 0.625rem;
+  height: 0.625rem;
+  border: solid currentColor;
+  border-width: 0 0 2px 2px;
+  transform: translateX(15%) rotate(45deg);
+}
+
+.right::before {
+  transform: translateX(-15%) rotate(-135deg);
+}
+
+.hint,
+.reset {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.reset {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration-line: underline;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+/* Phones: a sheet over the lower part of the picture. */
+.panel {
+  position: absolute;
+  inset: auto 0 0;
+  max-height: 62cqh;
+  padding: var(--space-6) var(--gutter) var(--space-3);
+  border-top: 1px solid var(--color-line);
+  overflow-y: auto;
+}
+
+.title {
+  margin-bottom: var(--space-3);
+  font-size: var(--text-xl);
+  line-height: var(--leading-snug);
+}
+
+.close {
+  margin-top: var(--space-3);
+  padding: 0;
+  border: 0;
+  background: none;
+  text-decoration-line: underline;
+  cursor: pointer;
+}
+
+/* Wide enough for the panel to stand beside the machine, joined to its part by a copper line. */
+@container (min-width: 42rem) {
+  .stage,
+  .panel {
+    --anchor-x: 0.32;
+    /* Low parts are shown lower down, so there is less empty floor under them. */
+    --anchor-y: calc(0.64 - 0.26 * var(--part-height, 1));
+  }
+
+  .stage {
+    --head: clamp(2rem, 14cqh, 7.5rem);
+    --foot: 4rem;
+  }
+
+  .foot {
+    height: 4rem;
+  }
+
+  .note {
+    position: absolute;
+    bottom: var(--space-6);
+    left: var(--space-6);
+    max-width: 15rem;
+    text-align: left;
+  }
+
+  .panel {
+    inset: min(100cqh * var(--anchor-y) - 2.5rem, 100cqh - 22rem) var(--space-6) auto auto;
+    width: min(21rem, 42cqw);
+    max-height: 20.5rem;
+    padding: var(--space-6) var(--space-6) var(--space-3);
+    border: 1px solid var(--color-line);
+  }
+
+  .panel[data-left] {
+    right: auto;
+    left: var(--space-6);
+  }
+
+  .leader {
+    position: absolute;
+    top: calc(100cqh * var(--anchor-y) - 1px);
+    right: calc(min(21rem, 42cqw) + var(--space-6));
+    left: calc(100cqw * var(--anchor-x) + 0.875rem);
+    display: block;
+    height: 2px;
+    background: var(--ring);
+    transform-origin: left;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The still stays until the canvas covers it, so the machine never thins out in between. */
+  .stage[data-live] .canvas {
+    transition: opacity 350ms linear;
+  }
+
+  .stage[data-live] .frame img {
+    transition: opacity 150ms linear 350ms;
+  }
+
+  .marker::before,
+  .marker::after {
+    transition: transform var(--duration-fast) var(--ease-out);
+  }
+
+  .panel {
+    animation: raise-panel 480ms var(--ease-shutter) both;
+  }
+
+  .leader {
+    animation: draw-leader 420ms 420ms var(--ease-out) both;
+  }
+
+  .hint {
+    animation: show-hint 400ms 900ms linear both;
+  }
+
+  @container (min-width: 42rem) {
+    .panel {
+      animation-delay: 160ms;
+    }
+  }
+
+  @keyframes raise-panel {
+    from {
+      clip-path: inset(100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+
+  @keyframes draw-leader {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  @keyframes show-hint {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+@media (hover: hover) {
+  .marker:hover::before {
+    transform: scale(1.2);
+  }
+}

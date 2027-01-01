@@ -1,0 +1,107 @@
+.service {
+  display: grid;
+  gap: var(--space-8);
+  padding-block: var(--space-section);
+}
+
+.title {
+  font-size: var(--text-4xl);
+  /* The space after the narrow "1" nearly closes at this size. */
+  word-spacing: 0.08em;
+}
+
+.known {
+  max-width: 22em;
+  color: var(--color-heading);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-medium);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.photo {
+  aspect-ratio: 4 / 3;
+  margin-inline: calc(-1 * var(--edge));
+}
+
+/* Upright, but never taller than the screen of a tablet or a phone on its side. */
+.repairs .photo {
+  aspect-ratio: auto;
+  height: 125vw;
+  max-height: 70svh;
+}
+
+.fill {
+  height: 100%;
+}
+
+@media (min-width: 64rem) {
+  .service {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--space-12) var(--space-8);
+  }
+
+  .photo {
+    grid-row: 1 / 4;
+  }
+
+  /* Training: the photo runs off the right side of the page. */
+  .training > :not(.photo) {
+    grid-column: 1 / 6;
+  }
+
+  .training .photo {
+    grid-column: 6 / -1;
+    aspect-ratio: 5 / 4;
+    margin-left: 0;
+  }
+
+  /* Repairs: the photo runs off the left side. */
+  .repairs > :not(.photo) {
+    grid-column: 7 / -1;
+  }
+
+  .repairs .photo {
+    grid-column: 1 / 6;
+    aspect-ratio: 4 / 5;
+    height: auto;
+    max-height: none;
+    margin-right: 0;
+  }
+
+  .training,
+  .repairs {
+    grid-template-rows: auto auto 1fr;
+  }
+
+  .training .questions,
+  .repairs .questions {
+    align-self: end;
+  }
+
+  .repairs .questions > * {
+    grid-template-columns: 1fr;
+  }
+
+  /* Warranty and maintenance: the name across the page, the answers beside what is known. */
+  .warranty,
+  .maintenance {
+    padding-block: var(--space-24);
+  }
+
+  .warranty .title,
+  .maintenance .title {
+    grid-column: 1 / -1;
+    max-width: 9em;
+  }
+
+  .warranty .known,
+  .maintenance .known {
+    grid-column: 1 / 7;
+  }
+
+  .warranty .questions,
+  .maintenance .questions {
+    grid-column: 7 / -1;
+  }
+}

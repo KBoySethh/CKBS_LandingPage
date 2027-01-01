@@ -1,0 +1,62 @@
+.contact {
+  padding-block: var(--space-section) var(--space-24);
+}
+
+.layout {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.title {
+  max-width: 12em;
+  font-size: var(--text-3xl);
+}
+
+/*
+ * As wide as the page. It wraps only when a visitor sets wider letters. The digits have more space
+ * beside them than letters have.
+ */
+.phone {
+  width: fit-content;
+  margin: var(--space-8) 0 0 -0.03em;
+  color: var(--color-heading);
+  font-family: var(--font-display);
+  font-size: calc((100vw - 2 * var(--edge)) / 8);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+}
+
+.ways {
+  display: grid;
+  gap: var(--space-8);
+  justify-items: start;
+}
+
+.address {
+  display: grid;
+  justify-items: start;
+  max-width: 26rem;
+  text-wrap: balance;
+  font-style: normal;
+}
+
+@media (min-width: 64rem) {
+  .phone {
+    margin-top: var(--space-16);
+  }
+
+  .ways {
+    display: flex;
+    gap: var(--space-12);
+    align-items: flex-start;
+  }
+}
+
+@media (hover: hover) {
+  .phone:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 0.05em;
+    text-underline-offset: 0.12em;
+  }
+}

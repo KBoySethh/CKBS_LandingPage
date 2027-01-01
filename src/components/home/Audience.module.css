@@ -1,0 +1,45 @@
+.audience {
+  --metre: 52vw;
+
+  position: relative;
+  /* The machine stands on the edge of the next section and its cover lies over it. */
+  z-index: 1;
+  padding-block: var(--space-section) calc(var(--metre) * var(--tall) + var(--space-8));
+}
+
+.title {
+  font-size: var(--text-4xl);
+}
+
+.text {
+  max-width: 30rem;
+  margin-block: var(--space-8) var(--space-3);
+  font-size: var(--text-lg);
+}
+
+.machine {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  /* Its box is larger than the machine and lies over the link. */
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+@media (min-width: 64rem) {
+  .audience {
+    --metre: min(22.5vw, 25rem);
+
+    padding-bottom: var(--space-section);
+  }
+
+  .title span {
+    display: block;
+  }
+
+  .machine {
+    right: calc(var(--edge) + var(--metre) * -0.35);
+    left: auto;
+    transform: none;
+  }
+}

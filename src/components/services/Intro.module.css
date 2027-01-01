@@ -1,0 +1,89 @@
+.intro {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
+.top {
+  display: grid;
+  flex: 1;
+  align-content: end;
+  gap: var(--space-6);
+  padding-top: calc(var(--nav-height) + var(--space-12));
+  padding-bottom: var(--space-12);
+}
+
+/* As wide as the screen allows, and never so tall that it pushes the phone number out of view. */
+.title {
+  font-size: min(16vw, 16svh);
+  letter-spacing: -0.03em;
+}
+
+.lead {
+  max-width: 26rem;
+  font-size: var(--text-lg);
+  line-height: 1.4;
+}
+
+.urgent {
+  display: grid;
+  gap: var(--space-6);
+  padding-block: var(--space-8);
+}
+
+.call {
+  max-width: none;
+  color: var(--color-heading);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+}
+
+.number {
+  display: block;
+  width: fit-content;
+  padding-block: var(--space-2);
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  text-decoration-color: var(--color-live);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.16em;
+}
+
+@media (hover: hover) {
+  .number:hover {
+    color: var(--glow-300);
+  }
+}
+
+@media (min-width: 40rem) {
+  .urgent {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+}
+
+@media (min-width: 64rem) {
+  .top {
+    padding-bottom: var(--space-16);
+  }
+
+  .title {
+    grid-area: 1 / 1;
+    font-size: min(9.2vw, 20svh, 10.5rem);
+  }
+
+  .lead {
+    grid-area: 1 / 1;
+    justify-self: end;
+    width: 22rem;
+    padding-top: var(--space-4);
+  }
+
+  .urgent {
+    padding-block: var(--space-12);
+  }
+}
