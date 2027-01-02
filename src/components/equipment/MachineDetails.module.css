@@ -33,6 +33,34 @@
   object-fit: cover;
 }
 
+/*
+ * Photos without a background stand whole against the light wall. Two in a row, or three when that
+ * comes out even. Of five, the first three are the whole machine and the last two are close-ups.
+ */
+.cutouts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cutouts > li {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background: radial-gradient(75% 68% at 50% 56%, var(--blue-stage-glow) 0%, var(--blue-stage) 100%);
+}
+
+.cutouts > li:nth-child(4n + 2),
+.cutouts > li:nth-child(4n + 3) {
+  background: var(--navy-800);
+}
+
+.cutouts > :first-child:nth-last-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.cutouts .photo {
+  object-fit: contain;
+}
+
 /* One low row while the photos are missing: two by two on a phone. */
 .slots {
   display: grid;
@@ -146,6 +174,25 @@
 
   .photos {
     grid-template-columns: repeat(12, 1fr);
+  }
+
+  .cutouts {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .cutouts > li,
+  .cutouts > :first-child:nth-last-child(odd) {
+    grid-column: span 3;
+    aspect-ratio: auto;
+    height: min(88svh, 50vw);
+  }
+
+  .cutouts > :first-child:nth-last-child(3),
+  .cutouts > :first-child:nth-last-child(3) ~ li,
+  .cutouts > :first-child:nth-last-child(5),
+  .cutouts > :first-child:nth-last-child(5) ~ li:nth-child(-n + 3) {
+    grid-column: span 2;
+    height: min(88svh, 41.6vw);
   }
 
   .photos > li {

@@ -2,13 +2,14 @@ import { type CSSProperties, useEffect, useRef, useState } from 'react';
 import { telegramLink } from '../../content/company';
 import { machineHeight, machines } from '../../content/equipment';
 import { hallMachines, homeCopy } from '../../content/home';
-import { Button } from '../ui/Button';
 import { MachineStill } from '../equipment/MachineStill';
 import { FLOOR, METRES_HIGH, prefersStills } from '../machine/stills';
+import { Button } from '../ui/Button';
 import { hasPicture, Picture } from '../ui/Picture';
 import styles from './Story.module.css';
 
-const { hero, equipment } = homeCopy;
+const { hero } = homeCopy;
+const { lineup: lineupCopy } = hero;
 const first = hallMachines[0] ?? machines[0];
 const height = machineHeight(first);
 /** Size of the first machine and of its picture, in metres. A photo is cut close, a still is not. */
@@ -18,29 +19,23 @@ const sizes = {
   '--floor': first.model ? FLOOR : 0,
 } as CSSProperties;
 
-/** A page zoomed so far that the hall does not fit. Same query as in Story.module.css. */
+/** A page zoomed so far that the stage does not fit. Same query as in Story.module.css. */
 const TINY = '(max-width: 39.99rem) and (max-height: 22rem)';
 
 /**
- * The hall. Layers from back to front: the light wall and the shutter drawn with CSS, the headline,
- * the canvas with a hole where the light wall is, and the rest of the text. The canvas measures the
- * elements marked with a ref, so the composition is set in the CSS module for both.
- *
- * drawn: CSS only, until the canvas is ready. live: the canvas has taken over. still: a plain page
- * with pictures, for reduced motion, for data saver and when 3D does not work.
+ * The Sky Blue 3D horizon stage. Scroll drives the camera from an angled flagship hero shot
+ * across a smooth reflective floor to the full three-machine lineup.
  */
 export function Story() {
   const [view, setView] = useState<'drawn' | 'live' | 'still'>(hallMachines.length > 0 ? 'drawn' : 'still');
   const story = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const light = useRef<HTMLDivElement>(null);
-  const slats = useRef<HTMLDivElement>(null);
   const machine = useRef<HTMLDivElement>(null);
   const welcome = useRef<HTMLDivElement>(null);
   const lineup = useRef<HTMLDivElement>(null);
   const lineupScreen = useRef<HTMLDivElement>(null);
   const row = useRef<HTMLDivElement>(null);
-  const push = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (hallMachines.length === 0) return;
@@ -51,7 +46,7 @@ export function Story() {
     let left = false;
     let dispose: (() => void) | null = null;
 
-    /** The page goes on without 3D. */
+    /** The page falls back gracefully without WebGL. */
     const giveUp = () => {
       dispose?.();
       dispose = null;
@@ -61,9 +56,9 @@ export function Story() {
 
     const mount = async () => {
       const { mountHall } = await import('../../three/hall/mountHall');
-      if (left) return;
+      if (left || !story.current) return;
       const elements = {
-        story: story.current!,
+        story: story.current,
         stage: stage.current!,
         light: light.current!,
         machine: machine.current!,
@@ -71,11 +66,8 @@ export function Story() {
         lineup: lineup.current!,
         lineupScreen: lineupScreen.current!,
         row: row.current!,
-        push: push.current!,
       };
       dispose = await mountHall(elements, giveUp);
-      // Let the shutter finish: the canvas shows it open.
-      await Promise.allSettled(slats.current?.getAnimations().map((animation) => animation.finished) ?? []);
       if (left) dispose?.();
       else setView(dispose ? 'live' : 'still');
     };
@@ -88,14 +80,14 @@ export function Story() {
       left = true;
       dispose?.();
     };
-  }, []);
+  }, [story]);
 
   return (
     <section ref={story} className={styles.story} data-surface="hall" data-view={view} style={sizes}>
       <div className={`${styles.track} ${styles.back}`} aria-hidden="true">
         <div className={styles.stage}>
           <div className={styles.set}>
-            <div ref={slats} className={styles.slats} />
+            <div className={styles.canopy} />
             <div className={styles.floor} />
           </div>
           <div ref={light} className={styles.light} />
@@ -105,7 +97,13 @@ export function Story() {
         <div className={styles.stage}>
           <div ref={machine} className={styles.machine}>
             {hasPicture(first.still) && (
-              <Picture name={first.still} className={styles.silhouette} alt="" sizes="(min-aspect-ratio: 1/1) 105svh, 112vw" priority />
+              <Picture
+                name={first.still}
+                className={styles.silhouette}
+                alt=""
+                sizes="(min-aspect-ratio: 1/1) 105svh, 112vw"
+                priority
+              />
             )}
           </div>
           <div ref={stage} className={styles.canvas} />
@@ -116,8 +114,11 @@ export function Story() {
         <h1 className={styles.headline}>{hero.title}</h1>
         <div ref={welcome} className={styles.welcome}>
           <p className={styles.lead}>{hero.lead}</p>
+          <p className={styles.sublead}>{hero.sublead}</p>
           <div className={styles.actions}>
-            <Button className={styles.first} href={telegramLink(hero.telegram)}>{hero.message}</Button>
+            <Button className={styles.first} href={telegramLink(hero.telegram)}>
+              {hero.message}
+            </Button>
             <Button className={styles.second} to="/equipment">
               {hero.equipment}
             </Button>
@@ -129,24 +130,24 @@ export function Story() {
         <div ref={lineupScreen} className={styles.lineupScreen}>
           <div ref={row} className={styles.row}>
             {view === 'still' &&
-              machines.slice(0, 3).map((machine) => (
-                <div key={machine.slug} className={machine.model && styles.window}>
-                  <MachineStill machine={machine} sizes="45vw" />
+              machines.slice(0, 3).map((item) => (
+                <div key={item.slug} className={item.model && styles.window}>
+                  <MachineStill machine={item} sizes="45vw" />
                 </div>
               ))}
           </div>
           <div className={`container ${styles.caption}`}>
-            <h2 className={styles.captionTitle}>{equipment.title}</h2>
+            <h2 className={styles.captionTitle}>{lineupCopy.title}</h2>
             <div>
               <p className={styles.captionText}>
-                {equipment.text}
-                {hallMachines.some(({ model }) => model.kind === 'cover') && ` ${equipment.covered}`}
+                {lineupCopy.text}
+                {hallMachines.some(({ model }) => model.kind === 'cover') && ` ${lineupCopy.covered}`}
               </p>
-              <Button to="/equipment">{equipment.link}</Button>
+              <Button to="/equipment">{lineupCopy.link}</Button>
             </div>
           </div>
         </div>
-        <div ref={push} className={styles.push} />
+        <div className={styles.hold} aria-hidden="true" />
       </div>
     </section>
   );

@@ -15,8 +15,10 @@
 }
 
 .name {
+  --column: calc(100vw - 2 * var(--edge));
+
   padding: var(--space-16) var(--edge) var(--space-8);
-  font-size: var(--text-3xl);
+  font-size: min(var(--text-3xl), var(--column) / (var(--longest) * 0.8));
   overflow-wrap: break-word;
 }
 
@@ -52,6 +54,8 @@
   }
 
   .name {
+    --column: calc(41.66vw - var(--edge) - var(--space-8));
+
     align-self: end;
     padding: 0 var(--space-8) var(--space-12) var(--edge);
   }

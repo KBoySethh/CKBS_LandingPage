@@ -2,8 +2,8 @@ import * as THREE from 'three';
 import type { Quality } from './createStage';
 
 /**
- * The hall at night, as the machines reflect it: strip lights on the ceiling, a tube light on either
- * side of the camera, the blue light wall behind, and one copper reflection beside it.
+ * The studio at night, as the machines reflect it: strip lights on the ceiling, a tube light on either
+ * side of the camera, the Sky Blue light wall behind, and a soft Day Sky rim beside it.
  */
 function createEnvironment(renderer: THREE.WebGLRenderer) {
   const room = new THREE.Scene();
@@ -22,13 +22,13 @@ function createEnvironment(renderer: THREE.WebGLRenderer) {
     room.add(mesh);
   };
 
-  add('#1a2450', 0.25, [0, 0, 0], [20, 12, 20], true); // walls
+  add('#062956', 0.25, [0, 0, 0], [20, 12, 20], true); // walls
   add('#ffffff', 10, [-3, 5.6, 1], [0.7, 0.1, 13]); // strip light, left
   add('#ffffff', 10, [2.6, 5.6, 1], [0.7, 0.1, 13]); // strip light, right
   add('#ffffff', 26, [-8.2, 1.6, 3.6], [0.3, 7, 0.7]); // tube light, left
-  add('#dfe9ff', 13, [6.6, 1.6, 6.6], [0.5, 7, 0.5]); // tube light, right
-  add('#0a80ff', 2.1, [0, 1.5, -9.4], [15, 9, 0.1]); // light wall
-  add('#d9803f', 4.5, [9.6, 1, -1.6], [0.1, 8, 0.7]); // copper pipe
+  add('#e1f0ff', 13, [6.6, 1.6, 6.6], [0.5, 7, 0.5]); // tube light, right
+  add('#1e7dff', 2.0, [0, 1.5, -9.4], [15, 9, 0.1]); // light wall
+  add('#78baff', 3.8, [9.6, 1, -1.6], [0.1, 8, 0.7]); // sky rim tube
 
   const generator = new THREE.PMREMGenerator(renderer);
   const target = generator.fromScene(room, 0.012);
@@ -59,7 +59,7 @@ export function createStudio(renderer: THREE.WebGLRenderer, scene: THREE.Scene, 
   key.shadow.bias = -0.0004;
   key.shadow.normalBias = 0.014;
 
-  const rim = new THREE.DirectionalLight('#0a70ff', 2.2);
+  const rim = new THREE.DirectionalLight('#1e7dff', 2.1);
   rim.position.set(3.4, 2.4, -4.2);
   scene.add(key, key.target, rim, rim.target);
 

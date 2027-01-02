@@ -129,8 +129,8 @@ function guessFront(document, { min, max }) {
         detail[Math.abs(nx) > Math.abs(nz) ? (nx > 0 ? '+x' : '-x') : nz > 0 ? '+z' : '-z'] += 1;
       }
       if (name) {
-        front.x += a[0];
-        front.z += a[2];
+        front.x += (a[0] + b[0] + c[0]) / 3;
+        front.z += (a[2] + b[2] + c[2]) / 3;
         front.points += 1;
         front.name = name;
       }

@@ -202,6 +202,7 @@ export function MachineViewer({ model, still, label, hotspots = NONE, className 
           </div>
         )}
         {!spot && model.kind === 'cover' && <p className={styles.note}>{words.covered}</p>}
+        {!spot && model.fromPhotos && <p className={styles.note}>{words.fromPhotos}</p>}
       </div>
 
       {spot && (

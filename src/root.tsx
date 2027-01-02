@@ -20,7 +20,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#020617" />
+        <meta name="theme-color" content="#010A16" />
         {DRAFT && <meta name="robots" content="noindex, nofollow" />}
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link rel="preload" href={displayFont} as="font" type="font/woff2" crossOrigin="anonymous" />

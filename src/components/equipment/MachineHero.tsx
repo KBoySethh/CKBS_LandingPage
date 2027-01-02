@@ -1,4 +1,5 @@
-import { type Machine, machineName } from '../../content/equipment';
+import type { CSSProperties } from 'react';
+import { longestWord, type Machine, machineName } from '../../content/equipment';
 import { machinePage } from '../../content/equipmentPages';
 import { isPending } from '../../content/fact';
 import { MachineViewer } from '../machine/MachineViewer';
@@ -9,10 +10,14 @@ import styles from './MachineHero.module.css';
 
 /** The first screen of a machine page: its name on one side, the machine on the other. */
 export function MachineHero({ machine }: { machine: Machine }) {
+  const name = machineName(machine);
+
   return (
     <section className={styles.hero} data-surface="hall">
       <div className={styles.words}>
-        <h1 className={styles.name}>{machineName(machine)}</h1>
+        <h1 className={styles.name} style={{ '--longest': longestWord(name) } as CSSProperties}>
+          {name}
+        </h1>
         {isPending(machine.name) && (
           <p>
             <DraftNote>{machinePage.workingName}</DraftNote>

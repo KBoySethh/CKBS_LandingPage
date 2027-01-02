@@ -1,5 +1,4 @@
 .menu {
-  /* One link per slat. */
   --slat: clamp(3.75rem, 11svh, 5.5rem);
   position: fixed;
   z-index: var(--z-menu);
@@ -9,14 +8,10 @@
   padding-top: var(--nav-height);
   overflow-y: auto;
   overscroll-behavior: contain;
-  border-bottom: 3px solid var(--copper-500);
-  background: repeating-linear-gradient(
-      to bottom,
-      var(--navy-900) 0 calc(var(--slat) - 2px),
-      var(--navy-950) calc(var(--slat) - 2px) var(--slat)
-    )
-    0 var(--nav-height);
-  background-color: var(--navy-950);
+  border-bottom: 1px solid var(--color-line);
+  background:
+    radial-gradient(65% 40% at 50% 0%, rgb(22 98 204 / 0.24), transparent 70%),
+    linear-gradient(180deg, var(--navy-950) 0%, var(--navy-900) 100%);
   transform: translateY(-100%);
   visibility: hidden;
 }
@@ -28,6 +23,7 @@
 
 .slat {
   height: var(--slat);
+  border-bottom: 1px solid var(--color-line);
 }
 
 .link {

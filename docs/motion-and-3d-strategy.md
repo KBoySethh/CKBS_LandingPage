@@ -4,18 +4,33 @@ How the machines are shown in 3D, what happens on weak devices, and how a real m
 placeholder. The rules for movement on the pages are in
 [design-direction.md](design-direction.md#motion).
 
+## The machines
+
+The manufacturers have not sent 3D models, so we made them: one file of code per machine in
+`scripts/machines`, modelled by eye from the photos CKBS supplied.
+
+- The viewer says "3D model made from photos. Small details may differ." That comes from
+  `fromPhotos: true` in `src/content/equipment.ts`. Take it out when a manufacturer's model replaces ours.
+- No brochure prints the height of a whole machine. We measured it in the photos, against the screen
+  whose size is known. Each height has a `// CONFIRM:` comment until CKBS measures the machine.
+- What no photo shows, usually the back, is kept plain. The top of each file says what was assumed.
+
+To change a machine, edit its file and run these three commands. Replace `picoevo` with its slug:
+
+```
+npm run machines -- picoevo
+npm run model -- "incoming/picoevo-raw.glb" picoevo
+npm run stills -- picoevo
+```
+
+The first command also prints where the hotspots are. Copy them to `hotspots` in
+`src/content/equipment.ts` if they moved.
+
 ## The dust covers
 
-We have no 3D models of CKBS machines. Until they arrive, the site shows three shapes under a satin dust
-cover.
-
-- They are **not** CKBS machines. The shapes underneath are plain blocks, made up for this site.
-- A covered shape cannot be mistaken for a real product. A made-up machine could be, and customers would
-  come and ask for it.
-- They let us build and test everything now: the 3D viewer, the hotspots, the lists and the phone version.
-
-`npm run covers` makes them. The cloth is calculated once on your computer and saved as a normal model
-file, so visitors' phones do no extra work.
+A machine without a model can stand under a satin dust cover, so nobody mistakes it for a real product. The
+shapes underneath are plain blocks. No machine uses one now. `npm run covers` makes the models, and
+`npm run stills` their pictures.
 
 ## Where the 3D is
 
@@ -86,7 +101,7 @@ If a manufacturer has no model, a 3D artist can make one from photos and measure
 from one photo is not accurate enough to show as a real product. Until there is a model, the page can
 keep the cover, with a note, or open with a real photo and no 3D view. See [the still picture](#the-still-picture).
 
-## Replacing a cover with a real model
+## Using a manufacturer's model
 
 You need the GLB file, the real height of the machine, and written permission to use the model.
 
@@ -102,7 +117,7 @@ You need the GLB file, the real height of the machine, and written permission to
    anything to fix. If the front is wrong, turn the model in Blender so that the Front view shows its
    front, export it and run the command again.
 3. Copy the `model` line it prints into the machine in `src/content/equipment.ts`. Check `height`: it must
-   be the real height in metres. `kind: 'real'` takes the cover off.
+   be the real height in metres. `kind: 'real'` takes the cover off. Leave out `fromPhotos`.
 4. Give the new still picture a name in `still`, for example `machine-a`, then make it (see below).
 5. Move the `hotspots` to the real parts. The numbers are metres from the middle of the machine on the
    floor: right, up, towards the front. Write the `title` and `text` of each one from what CKBS supplied.

@@ -103,7 +103,7 @@ export function createContactShadow(renderer: THREE.WebGLRenderer, machine: THRE
     new THREE.PlaneGeometry(SIZE, SIZE),
     new THREE.MeshBasicMaterial({
       map: result.texture,
-      color: '#02040f',
+      color: '#010a16',
       transparent: true,
       depthWrite: false,
       toneMapped: false,

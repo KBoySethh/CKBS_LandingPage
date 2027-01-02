@@ -4,13 +4,14 @@ import { MEDIA } from '../../animations/gsapConfig';
  * How every machine picture is taken. All stills share one camera, one scale and one floor line, so
  * machines stand side by side at their true size, and the 3D viewer can take over without a jump.
  *
- * The picture is a window 2.1 m wide and high through the middle of the machine.
+ * The picture is a window 2.6 m wide and high through the middle of the machine. The laser towers are about
+ * 2 m high with their arm up.
  */
-export const METRES_WIDE = 2.1;
-export const METRES_HIGH = 2.1;
+export const METRES_WIDE = 2.6;
+export const METRES_HIGH = 2.6;
 
 /** How far the floor line is above the bottom edge, as a share of the picture's height. */
-export const FLOOR = 0.17;
+export const FLOOR = 0.14;
 
 /** The camera, in metres from the point on the floor under the machine. It looks straight ahead. */
 export const EYE = { x: 0, y: 1.35, z: 5 } as const;

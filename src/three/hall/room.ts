@@ -2,10 +2,12 @@ import * as THREE from 'three';
 import { CAST, GAP, SHUTTER_GAP } from './shots';
 
 const COLORS = {
-  hall: new THREE.Color('#020617'),
-  light: new THREE.Color('#1455db'),
-  glow: new THREE.Color('#78c2ff'),
-  copper: new THREE.Color('#f06423'),
+  hall: new THREE.Color('#010a16'),
+  light: new THREE.Color('#1662cc'),
+  glow: new THREE.Color('#78baff'),
+  canopyTop: new THREE.Color('#010a16'),
+  canopyEdge: new THREE.Color('#021024'),
+  accent: new THREE.Color('#3d9bff'),
 };
 
 const REVEAL = 0.34;
@@ -23,7 +25,7 @@ const shared = /* glsl */ `
   varying vec3 vWorld;
   uniform vec3 uHall;
   uniform vec3 uLight;
-  uniform vec4 uOpening; // left, right, height of the light, bottom of the shutter
+  uniform vec4 uOpening; // left, right, height of the light, bottom of the canopy
 
   float hash(vec2 p) {
     return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
@@ -40,33 +42,31 @@ const wallShader = /* glsl */ `
     float dx = max(max(uOpening.x - vWorld.x, vWorld.x - uOpening.y), 0.0);
     float dy = max(vWorld.y - uOpening.w, 0.0);
     float away = length(vec2(dx, dy));
-    float glow = 0.3 * exp(-away * 2.6) + 0.07 * exp(-away * 0.7);
-    // Steel cladding: every rib catches the light on the side that faces it.
-    float rib = fract(vWorld.x / 0.32);
-    float side = vWorld.x < (uOpening.x + uOpening.y) * 0.5 ? rib : 1.0 - rib;
-    float shade = 0.55 + 0.75 * smoothstep(0.72, 0.8, side) - 0.3 * smoothstep(0.94, 1.0, side);
-    gl_FragColor = vec4(uHall + uLight * glow * shade, 1.0);
+    float glow = 0.28 * exp(-away * 2.2) + 0.08 * exp(-away * 0.55);
+
+    vec3 color = uHall + uLight * glow;
+    gl_FragColor = vec4(color, 1.0);
     #include <colorspace_fragment>
     gl_FragColor.rgb = dither(gl_FragColor.rgb);
   }
 `;
 
-// Written in screen colours, with the same steps as .slats in Story.module.css.
-const shutterShader = /* glsl */ `
+// Calm dark Sky Blue canopy framing the top of the horizon, with a soft luminous edge.
+const canopyShader = /* glsl */ `
   ${shared}
-  uniform float uSlat;
+  uniform vec3 uCanopyTop;
+  uniform vec3 uCanopyEdge;
+  uniform vec3 uAccent;
   uniform float uBar;
   uniform float uTop;
   void main() {
     float up = vWorld.y - uOpening.w;
-    float at = 1.0 - fract((up - uBar) / uSlat);
-    vec3 slat = mix(vec3(0.024, 0.067, 0.180), vec3(0.043, 0.122, 0.302), at / 0.88);
-    float soft = fwidth(up / uSlat);
-    slat = mix(slat, vec3(0.008, 0.024, 0.090), smoothstep(0.88 - soft, 0.88 + soft, at));
-    vec3 color = up < uBar ? vec3(0.941, 0.392, 0.137) : slat;
-    // The box the shutter rolls into.
-    if (vWorld.y > uTop) color = vec3(0.016, 0.047, 0.145);
+    float edge = 1.0 - smoothstep(0.0, max(uBar * 0.45, 0.006), up);
+    vec3 canopy = mix(uCanopyEdge, uCanopyTop, clamp(up / max(uTop - uOpening.w, 0.1), 0.0, 1.0));
+    vec3 color = mix(canopy, uAccent, edge * 0.65);
     gl_FragColor = vec4(color, 1.0);
+    #include <colorspace_fragment>
+    gl_FragColor.rgb = dither(gl_FragColor.rgb);
   }
 `;
 
@@ -98,20 +98,20 @@ const floorShader = /* glsl */ `
   void main() {
     vec3 toEye = cameraPosition - vWorld;
     float fromWall = vWorld.z + ${GAP.toFixed(1)};
-    float polish = 0.72 + 0.28 * noise(vWorld.xz * vec2(1.7, 0.9)) - 0.12 * noise(vWorld.xz * 9.0);
+    float polish = 0.78 + 0.22 * noise(vWorld.xz * vec2(1.4, 0.8)) - 0.06 * noise(vWorld.xz * 7.0);
 
-    // The light wall in the polished floor: follow the ray to where it lands on the wall.
+    // The horizon light in the polished floor: follow the ray to where it lands on the wall.
     float t = fromWall / max(toEye.z, 0.05);
     float landX = vWorld.x - toEye.x * t;
     float landY = toEye.y * t;
-    float blur = 0.04 + 0.32 * fromWall;
+    float blur = 0.04 + 0.3 * fromWall;
     float mirrored = soft(landX - uOpening.x, blur) * soft(uOpening.y - landX, blur) * soft(uOpening.w - landY, blur);
     float grazing = pow(1.0 - normalize(toEye).y, 5.0);
-    float gloss = (0.04 + 0.7 * grazing) * polish;
+    float gloss = (0.045 + 0.72 * grazing) * polish;
 
-    // Light lying on the floor, and the shade the machines cast towards the viewer.
-    float spill = 0.27 * (1.0 - fromWall / sqrt(fromWall * fromWall + uOpening.w * uOpening.w));
-    spill *= soft(vWorld.x - uOpening.x, 0.2 + fromWall * 0.5) * soft(uOpening.y - vWorld.x, 0.2 + fromWall * 0.5);
+    // Horizon light spill on the floor, and soft ambient occlusion under each machine.
+    float spill = 0.3 * (1.0 - fromWall / sqrt(fromWall * fromWall + uOpening.w * uOpening.w));
+    spill *= soft(vWorld.x - uOpening.x, 0.25 + fromWall * 0.5) * soft(uOpening.y - vWorld.x, 0.25 + fromWall * 0.5);
     float shade = 1.0;
     for (int i = 0; i < 3; i++) {
       vec2 off = vWorld.xz - uMachines[i].xy;
@@ -120,9 +120,9 @@ const floorShader = /* glsl */ `
       shade *= 1.0 - 0.8 * exp(-dot(off, off) / (0.42 + 0.12 * reach)) * uMachines[i].z;
     }
 
-    // The machines in the floor, blurrier the closer they come to the viewer.
+    // Real-time reflection of the 3D machines in the smooth dark floor.
     vec2 uv = gl_FragCoord.xy / uPixels;
-    float rough = clamp(0.002 + 0.011 * (vWorld.z + 0.4), 0.002, 0.03);
+    float rough = clamp(0.002 + 0.01 * (vWorld.z + 0.4), 0.002, 0.028);
     float turn = hash(gl_FragCoord.xy) * 6.283;
     vec4 mirror = vec4(0.0);
     for (int i = 0; i < 10; i++) {
@@ -132,15 +132,9 @@ const floorShader = /* glsl */ `
     }
     mirror /= 10.0;
 
-    vec3 color = uHall * (0.8 + 0.4 * noise(vWorld.xz * 5.0));
+    vec3 color = uHall * (0.88 + 0.24 * noise(vWorld.xz * 4.0));
     color += uLight * spill * shade;
     color += (uLight * mirrored * (1.0 - mirror.a) + mirror.rgb) * gloss;
-
-    // Joints between the concrete slabs.
-    vec2 slab = abs(fract(vWorld.xz / vec2(2.4, 2.0) + vec2(0.29, 0.1)) - 0.5) * vec2(2.4, 2.0);
-    vec2 thin = fwidth(vWorld.xz);
-    vec2 joint = 1.0 - smoothstep(vec2(0.004), vec2(0.006) + thin, slab);
-    color *= 1.0 - 0.5 * max(joint.x, joint.y) * smoothstep(0.5, 0.05, max(thin.x, thin.y));
 
     gl_FragColor = vec4(color, 1.0);
     #include <colorspace_fragment>
@@ -149,13 +143,23 @@ const floorShader = /* glsl */ `
 `;
 
 /**
- * The floor, the back wall and the rolled-up shutter. The light wall itself is a hole in the canvas:
- * the page behind it is blue, so the light is always exactly the blue of the section that follows.
+ * The reflective floor, back horizon frame and clean canopy. The Sky Blue light
+ * backdrop behind the machines comes from the stage layer behind the canvas.
  */
 export function createRoom(mirror: THREE.Texture, machineCount: number) {
   const opening = { value: new THREE.Vector4(-3, 3, 2.5, 2.5) };
-  const common = { uHall: { value: COLORS.hall }, uLight: { value: COLORS.light }, uOpening: opening };
-  const slat = { uSlat: { value: 0.1 }, uBar: { value: 0.02 }, uTop: { value: 3 } };
+  const common = {
+    uHall: { value: COLORS.hall },
+    uLight: { value: COLORS.light },
+    uOpening: opening,
+  };
+  const canopyUniforms = {
+    uCanopyTop: { value: COLORS.canopyTop },
+    uCanopyEdge: { value: COLORS.canopyEdge },
+    uAccent: { value: COLORS.accent },
+    uBar: { value: 0.02 },
+    uTop: { value: 3 },
+  };
   const floorUniforms = {
     uMachines: { value: CAST.map(({ x, z }, i) => new THREE.Vector3(x, z, i < machineCount ? 1 : 0)) },
     uMirror: { value: mirror },
@@ -174,9 +178,9 @@ export function createRoom(mirror: THREE.Texture, machineCount: number) {
     return mesh;
   };
 
-  const steel = paint(wallShader);
-  const [leftWall, rightWall, lintel] = [add(steel), add(steel), add(steel)];
-  const shutter = add(paint(shutterShader, slat));
+  const frameWall = paint(wallShader);
+  const [leftWall, rightWall, lintel] = [add(frameWall), add(frameWall), add(frameWall)];
+  const canopy = add(paint(canopyShader, canopyUniforms));
   const jamb = paint(revealShader, { uGlow: { value: COLORS.glow } }, THREE.DoubleSide);
   const [leftJamb, rightJamb] = [add(jamb), add(jamb)];
   const floor = add(paint(floorShader, floorUniforms));
@@ -191,12 +195,11 @@ export function createRoom(mirror: THREE.Texture, machineCount: number) {
   return {
     group,
     floorUniforms,
-    /** Fixed once the first shot is known: metres up to the shutter's edge and to the box above it. */
-    setShutter(bottom: number, top: number, slatHeight: number, barHeight: number) {
+    /** Fixed once the first shot is known: metres up to the canopy edge and the ceiling above it. */
+    setShutter(bottom: number, top: number, _slatHeight: number, barHeight: number) {
       opening.value.z = opening.value.w = bottom;
-      slat.uSlat.value = slatHeight;
-      slat.uBar.value = barHeight;
-      slat.uTop.value = top;
+      canopyUniforms.uBar.value = barHeight;
+      canopyUniforms.uTop.value = top;
     },
     setSides(left: number, right: number) {
       opening.value.x = left;
@@ -204,7 +207,7 @@ export function createRoom(mirror: THREE.Texture, machineCount: number) {
       const width = right - left;
       const middle = (left + right) / 2;
       const { w: bottom } = opening.value;
-      const lintelAt = slat.uTop.value + 0.42;
+      const lintelAt = canopyUniforms.uTop.value + 0.42;
 
       leftWall.position.set(left - BIG / 2, BIG / 2, front);
       rightWall.position.set(right + BIG / 2, BIG / 2, front);
@@ -212,8 +215,8 @@ export function createRoom(mirror: THREE.Texture, machineCount: number) {
       rightWall.scale.set(BIG, BIG, 1);
       lintel.position.set(middle, lintelAt + BIG / 2, front);
       lintel.scale.set(width, BIG, 1);
-      shutter.position.set(middle, (bottom + lintelAt) / 2, -GAP + SHUTTER_GAP);
-      shutter.scale.set(width, lintelAt - bottom, 1);
+      canopy.position.set(middle, (bottom + lintelAt) / 2, -GAP + SHUTTER_GAP);
+      canopy.scale.set(width, lintelAt - bottom, 1);
       for (const [mesh, x] of [[leftJamb, left], [rightJamb, right]] as const) {
         mesh.position.set(x, lintelAt / 2, -GAP + REVEAL / 2);
         mesh.scale.set(REVEAL, lintelAt, 1);

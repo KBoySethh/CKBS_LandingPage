@@ -85,8 +85,9 @@ says the site is a draft. Set it to `false` on launch day.
 
 ### A machine
 
-1. In `src/content/equipment.ts`, add an entry to `machines`. Start from a placeholder and replace the
-   values CKBS has supplied. The rest stays marked as missing:
+1. In `src/content/equipment.ts`, add an entry to `machines`. Without a 3D model, start from a placeholder
+   and replace the values CKBS has supplied. The rest stays marked as missing. Run `npm run covers` and
+   `npm run stills -- <slug>` once to make the cover:
 
    ```ts
    {
@@ -115,7 +116,7 @@ the name in the content file: `{ name: 'machine-a-front', alt: 'What the photo s
 
 ### A 3D model
 
-See [Replacing a cover](motion-and-3d-strategy.md#replacing-a-cover-with-a-real-model).
+See [Using a manufacturer's model](motion-and-3d-strategy.md#using-a-manufacturers-model).
 
 ### A language
 

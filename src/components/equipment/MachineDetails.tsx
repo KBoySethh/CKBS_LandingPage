@@ -61,7 +61,7 @@ function Photos({ photos }: Pick<Machine, 'photos'>) {
           ))}
         </ul>
       ) : (
-        <ul className={styles.photos}>
+        <ul className={photos.every(({ cutout }) => cutout) ? styles.cutouts : styles.photos}>
           {photos.map(({ name, alt }) => (
             <li key={name}>
               <Picture

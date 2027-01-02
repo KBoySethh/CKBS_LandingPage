@@ -7,9 +7,12 @@
   padding: calc(var(--nav-height) + var(--space-8)) var(--edge) var(--space-8);
 }
 
+/* The longest word of the name stays on one line. A letter is at most 0.8 of the type size wide. */
 .name {
+  --column: calc(100vw - 2 * var(--edge));
+
   margin-bottom: var(--space-4);
-  font-size: clamp(2.5rem, 1.4rem + 4.4vw, 5.5rem);
+  font-size: min(clamp(2.5rem, 1.4rem + 4.4vw, 5.5rem), var(--column) / (var(--longest) * 0.8));
   overflow-wrap: break-word;
 }
 
@@ -69,9 +72,9 @@
     padding-bottom: var(--space-16);
   }
 
-  /* Five of twelve columns. "Machine A" is 6.1 wide and stays on one line. */
+  /* Five of twelve columns. */
   .name {
-    font-size: min(5.5rem, calc((41.66vw - var(--edge) - 2rem) / 6.1));
+    --column: calc(41.66vw - var(--edge) - 2rem);
   }
 
   .view {

@@ -4,3 +4,4 @@ build/
 .vercel/
 *.local
 .DS_Store
+incoming/

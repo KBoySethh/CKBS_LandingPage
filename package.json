@@ -14,6 +14,7 @@
     "preview": "vite preview --outDir build/client",
     "check:launch": "node scripts/check-launch.mjs",
     "covers": "node scripts/covers/build.mjs",
+    "machines": "node scripts/machines/build-all.mjs",
     "stills": "node scripts/stills.mjs",
     "images": "node scripts/images.mjs",
     "model": "node scripts/model.mjs"

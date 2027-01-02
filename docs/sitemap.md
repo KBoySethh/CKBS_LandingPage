@@ -26,7 +26,7 @@ Others already have one and need training or a repair.
 For someone who has never heard of CKBS. This page shows the first three machines in
 `src/content/equipment.ts`.
 
-1. The hall: the slogan, one covered machine, and buttons to Telegram and the equipment. Scrolling shows
+1. The hall: the slogan, one machine, and buttons to Telegram and the equipment. Scrolling shows
    all three machines.
 2. What comes with each machine: training, repairs, warranty, maintenance.
 3. Who CKBS works for: beauty centres, salons and clinics.
@@ -57,8 +57,9 @@ page.
 7. Ask about this machine: a Telegram message with its name already in it.
 8. Link to the next machine.
 
-Waits for: everything about the machine. "Machine A", "B" and "C" are working names. The addresses change
-too when the real names arrive, so do this before launch.
+Waits for: CKBS to confirm the facts taken from the brochures, what is in the box, and a video of each
+machine without clients in it. Changing a machine's address later breaks saved links, so confirm the names
+before launch.
 
 ## Services & support
 

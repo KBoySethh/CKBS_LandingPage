@@ -61,7 +61,7 @@ export function Footer() {
           </p>
         )}
       </div>
-      <div className={styles.shutter} aria-hidden="true">
+      <div className={styles.monument} aria-hidden="true">
         <span className={styles.wordmark}>CKBS</span>
       </div>
     </footer>

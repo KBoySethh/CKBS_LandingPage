@@ -47,37 +47,30 @@
   font-size: var(--text-sm);
 }
 
-/* The name as it would be painted across a closed shutter. Eight slats make up the letters. */
-.shutter {
+/* Calm dark Sky Blue monument stage with soft horizon glow. */
+.monument {
+  position: relative;
   container-type: inline-size;
-  border-bottom: 3px solid var(--copper-500);
-  background: var(--navy-900);
+  border-top: 1px solid var(--color-line);
+  background:
+    radial-gradient(62% 85% at 50% 108%, rgb(22 98 204 / 0.38), transparent 72%),
+    var(--navy-900);
 }
 
 .wordmark {
-  --slat: round(0.09em, 1px);
   position: relative;
   display: block;
-  padding: calc(var(--slat) * 2) var(--edge);
-  color: #3888ff;
+  padding: clamp(2rem, 5cqi, 4.5rem) var(--edge) clamp(1.5rem, 4cqi, 3.5rem);
+  background: linear-gradient(180deg, var(--sky-light) 0%, var(--sky-pure) 56%, rgb(10 59 122 / 0.55) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
   font-family: var(--font-display);
-  /* In this font the four letters are 3.32em wide, 0.72em high and start 0.03em in. */
+  /* In this font the four letters are 3.32em wide and start 0.03em in. */
   font-size: calc((100cqi - 2 * var(--edge)) / 3.32);
-  line-height: calc(var(--slat) * 8);
+  line-height: 0.86;
   text-indent: -0.03em;
   white-space: nowrap;
-}
-
-.wordmark::after {
-  --joint: max(1px, round(0.005em, 1px));
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(
-    to bottom,
-    transparent 0 calc(var(--slat) - var(--joint)),
-    var(--navy-950) calc(var(--slat) - var(--joint)) var(--slat)
-  );
 }
 
 @media (hover: hover) {

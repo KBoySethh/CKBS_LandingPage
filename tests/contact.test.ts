@@ -16,13 +16,13 @@ describe('composeMessage', () => {
   });
 
   it.each([
-    ['buying', 'I am interested in buying a machine.', 'I am interested in buying Machine A.'],
-    ['training', 'I have a question about training.', 'I have a question about training on Machine A.'],
-    ['repairs', 'I need a repair.', 'I need a repair for Machine A.'],
-    ['other', 'I have a question.', 'I have a question about Machine A.'],
+    ['buying', 'I am interested in buying a machine.', 'I am interested in buying PicoEVO.'],
+    ['training', 'I have a question about training.', 'I have a question about training on PicoEVO.'],
+    ['repairs', 'I need a repair.', 'I need a repair for PicoEVO.'],
+    ['other', 'I have a question.', 'I have a question about PicoEVO.'],
   ])('writes about %s with and without a machine', (topic, alone, withMachine) => {
     expect(compose({ topic })).toBe(`Hello CKBS.\n${alone}`);
-    expect(compose({ topic, machine: 'machine-a' })).toBe(`Hello CKBS.\n${withMachine}`);
+    expect(compose({ topic, machine: 'picoevo' })).toBe(`Hello CKBS.\n${withMachine}`);
   });
 
   it('covers every topic in the content file', () => {
@@ -30,7 +30,7 @@ describe('composeMessage', () => {
   });
 
   it('asks about the machine when only a machine is chosen', () => {
-    expect(compose({ machine: 'machine-b' })).toBe('Hello CKBS.\nI have a question about Machine B.');
+    expect(compose({ machine: 'smoothx' })).toBe('Hello CKBS.\nI have a question about SmoothX.');
   });
 
   it('can name a machine that is not on the website', () => {
@@ -57,7 +57,7 @@ describe('the Telegram link', () => {
     ['Khmer', 'សួស្តី ម៉ាស៊ីនរបស់ខ្ញុំមិនដំណើរការទេ'],
     ['Chinese and emoji', '机器坏了 🙏'],
   ])('delivers %s unchanged', (_, note) => {
-    const message = compose({ topic: 'repairs', machine: 'machine-a', note });
+    const message = compose({ topic: 'repairs', machine: 'picoevo', note });
     expect(message.endsWith(note)).toBe(true);
     expect(received(message)).toBe(message);
   });

@@ -216,7 +216,7 @@ html:has(#menu[data-open='true']) {
 ::view-transition-old(root) {
   z-index: 1;
   display: block;
-  box-shadow: 0 3px var(--copper-500);
+  box-shadow: 0 2px var(--cyan-400);
   animation: raise-shutter 620ms var(--ease-shutter) both;
 }
 

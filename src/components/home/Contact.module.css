@@ -1,28 +1,41 @@
 .contact {
+  position: relative;
   padding-block: var(--space-section) var(--space-24);
+  border-top: 1px solid var(--color-line);
+  background:
+    radial-gradient(64% 68% at 18% 12%, var(--sky-deep) 0%, var(--sky-twilight) 56%, var(--sky-evening) 100%);
 }
 
 .layout {
   display: grid;
-  gap: var(--space-6);
+  gap: var(--space-8);
+}
+
+.header {
+  display: grid;
+  gap: var(--space-4);
+  padding-bottom: var(--space-8);
+  border-bottom: 1px solid var(--color-line);
 }
 
 .title {
-  max-width: 12em;
+  max-width: 14em;
   font-size: var(--text-3xl);
 }
 
-/*
- * As wide as the page. It wraps only when a visitor sets wider letters. The digits have more space
- * beside them than letters have.
- */
+.lead {
+  color: var(--color-text);
+  font-size: var(--text-lg);
+}
+
+/* Full-width display telephone number anchored to the container margin. */
 .phone {
   width: fit-content;
-  margin: var(--space-8) 0 0 -0.03em;
+  margin: var(--space-4) 0 0 -0.03em;
   color: var(--color-heading);
   font-family: var(--font-display);
   font-size: calc((100vw - 2 * var(--edge)) / 8);
-  line-height: 1.1;
+  line-height: 1.08;
   letter-spacing: -0.03em;
   text-decoration: none;
 }
@@ -31,31 +44,62 @@
   display: grid;
   gap: var(--space-8);
   justify-items: start;
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-line);
+}
+
+.actions {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.secondary {
+  --button-bg: rgb(1 10 22 / 0.35);
+  --button-text: var(--white);
+  --button-fill: var(--sky-cloud);
+  --button-fill-text: var(--sky-ink);
+  box-shadow: inset 0 0 0 1px rgb(205 228 255 / 0.5);
 }
 
 .address {
   display: grid;
   justify-items: start;
+  gap: var(--space-1);
   max-width: 26rem;
   text-wrap: balance;
   font-style: normal;
 }
 
+@media (min-width: 40rem) {
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+  }
+}
+
 @media (min-width: 64rem) {
+  .header {
+    grid-template-columns: 7fr 5fr;
+    align-items: end;
+    gap: var(--space-12);
+  }
+
   .phone {
-    margin-top: var(--space-16);
+    margin-top: var(--space-8);
   }
 
   .ways {
     display: flex;
     gap: var(--space-12);
     align-items: flex-start;
+    justify-content: space-between;
   }
 }
 
 @media (hover: hover) {
   .phone:hover {
     text-decoration: underline;
+    text-decoration-color: var(--cyan-300);
     text-decoration-thickness: 0.05em;
     text-underline-offset: 0.12em;
   }

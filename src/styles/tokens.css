@@ -1,5 +1,5 @@
 /*
- * Design tokens. Navy, electric blue and thin copper come from CKBS's own posters.
+ * Design tokens — Premium Sky Blue palette (Ink Sky #010A16 through Cloud #F0F7FF).
  *
  * Breakpoints cannot be CSS variables, so write them literally in media queries:
  *   40rem (640px)   large phones and up
@@ -7,17 +7,43 @@
  *   90rem (1440px)  wide screens
  */
 :root {
-  /* Brand colours — nocturnal hall, cobalt pedestals, stage sapphire & circuit copper */
-  --navy-950: #020617; /* hall: abyss midnight */
-  --navy-900: #06112e; /* navy: deep nocturnal indigo */
-  --navy-800: #0b1f4d; /* pedestal: deep cobalt block */
-  --blue-stage: #0f3278; /* blue surface: illuminated stage sapphire */
-  --blue-stage-glow: #1648ad; /* stage light core */
-  --blue-700: #123d94;
-  --blue-500: #1864f8; /* electric blue interactive fill & light spill */
-  --glow-300: #78c2ff; /* ice-cyan glow & focus ring */
-  --copper-300: #ff8a52; /* live copper-orange on dark */
-  --copper-500: #f06423; /* thin circuit copper-orange lines & shutter bar */
+  /* Sky Blue palette scale */
+  --sky-cloud: #f0f7ff;
+  --sky-arctic: #e1f0ff;
+  --sky-mist: #cde4ff;
+  --sky-light: #b6d8ff;
+  --sky-clear: #97c9ff;
+  --sky-day: #78baff;
+  --sky-bright: #5caeff;
+  --sky-pure: #3d9bff;
+  --sky-cerulean: #1e7dff;
+  --sky-deep: #1662cc;
+  --sky-azure: #0f4fa3;
+  --sky-twilight: #0a3b7a;
+  --sky-evening: #062956;
+  --sky-night: #041a35;
+  --sky-midnight: #021024;
+  --sky-ink: #010a16;
+
+  /* Semantic brand roles mapped directly onto the Sky Blue scale */
+  --navy-950: var(--sky-ink); /* hall: #010A16 */
+  --navy-900: var(--sky-midnight); /* navy: #021024 */
+  --navy-800: var(--sky-night); /* pedestal: #041A35 */
+  --blue-stage: var(--sky-twilight); /* blue surface base: #0A3B7A */
+  --blue-stage-glow: var(--sky-deep); /* stage horizon core: #1662CC */
+  --blue-700: var(--sky-azure); /* #0F4FA3 */
+  --blue-600: var(--sky-deep); /* #1662CC — high-contrast primary accent on light & dark buttons */
+  --blue-500: var(--sky-cerulean); /* #1E7DFF — vivid cerulean accent */
+  --cyan-400: var(--sky-pure); /* #3D9BFF — clean sky live accent on dark surfaces */
+  --cyan-300: var(--sky-day); /* #78BAFF — soft sky rim & highlight */
+  --glow-300: var(--sky-day); /* #78BAFF — focus ring & soft glow */
+  --copper-300: var(--sky-day); /* harmonized into Sky Blue palette */
+  --copper-500: var(--sky-pure); /* harmonized into Sky Blue palette */
+  --slate-50: var(--sky-cloud); /* light chapter: #F0F7FF */
+  --slate-100: var(--sky-arctic); /* mist chapter: #E1F0FF */
+  --ink-950: var(--sky-ink); /* display ink on light chapters: #010A16 */
+  --ink-700: var(--sky-evening); /* body copy ink on light chapters: #062956 */
+  --ink-500: var(--sky-azure); /* muted editorial ink on light chapters: #0F4FA3 */
   --white: #ffffff;
 
   /* Typography. Special Gothic Expanded One has a single, heavy weight. */
@@ -89,40 +115,61 @@
 [data-surface='pedestal'] {
   --color-bg: var(--navy-950);
   --color-heading: var(--white);
-  --color-text: #dce7ff;
-  --color-muted: #95add9;
-  --color-line: rgb(120 194 255 / 0.22);
-  --color-live: var(--copper-300);
-  --color-focus: var(--glow-300);
-  --button-bg: var(--blue-500);
+  --color-text: var(--sky-arctic);
+  --color-muted: var(--sky-clear);
+  --color-line: rgb(182 216 255 / 0.16);
+  --color-live: var(--sky-pure);
+  --color-focus: var(--sky-day);
+  --button-bg: var(--sky-deep);
   --button-text: var(--white);
-  --button-fill: var(--white);
-  --button-fill-text: var(--navy-950);
+  --button-fill: var(--sky-cloud);
+  --button-fill-text: var(--sky-ink);
 }
 
 [data-surface='navy'] {
   --color-bg: var(--navy-900);
-  --color-muted: #9bb2de;
-  --color-line: rgb(120 194 255 / 0.24);
+  --color-muted: var(--sky-clear);
+  --color-line: rgb(182 216 255 / 0.18);
 }
 
 [data-surface='pedestal'] {
   --color-bg: var(--navy-800);
-  --color-text: #e3edff;
-  --color-muted: #a7bee8;
-  --color-line: rgb(136 204 255 / 0.26);
+  --color-text: var(--sky-cloud);
+  --color-muted: var(--sky-light);
+  --color-line: rgb(182 216 255 / 0.22);
 }
 
 [data-surface='blue'] {
   --color-bg: var(--blue-stage);
   --color-heading: var(--white);
-  --color-text: #eef4ff;
-  --color-muted: #c2d5fc;
-  --color-line: rgb(168 216 255 / 0.32);
-  --color-live: var(--copper-300);
+  --color-text: var(--sky-cloud);
+  --color-muted: var(--sky-mist);
+  --color-line: rgb(205 228 255 / 0.26);
+  --color-live: var(--sky-day);
   --color-focus: var(--white);
-  --button-bg: var(--white);
-  --button-text: var(--navy-950);
-  --button-fill: var(--navy-950);
+  --button-bg: var(--sky-cloud);
+  --button-text: var(--sky-ink);
+  --button-fill: var(--sky-ink);
   --button-fill-text: var(--white);
+}
+
+[data-surface='light'],
+[data-surface='mist'] {
+  color-scheme: light;
+  --color-bg: var(--slate-50);
+  --color-heading: var(--ink-950);
+  --color-text: var(--ink-700);
+  --color-muted: var(--ink-500);
+  --color-line: rgb(6 41 86 / 0.14);
+  --color-live: var(--sky-deep);
+  --color-focus: var(--sky-deep);
+  --button-bg: var(--sky-midnight);
+  --button-text: var(--sky-cloud);
+  --button-fill: var(--sky-deep);
+  --button-fill-text: var(--white);
+}
+
+[data-surface='mist'] {
+  --color-bg: var(--slate-100);
+  --color-line: rgb(6 41 86 / 0.16);
 }

@@ -4,33 +4,43 @@ How the CKBS site looks, moves and speaks. Read this before you change a page.
 
 ## The idea
 
-A machine hall in Phnom Penh at night. A roller shutter goes up, a wall of electric blue light is on,
-and the machines stand in front of it under satin dust covers.
+A precision clinical-engineering showcase anchored in CKBS's deep ocean dark blue, pairing interactive
+3D hardware stages and multi-plane scroll parallax with crisp off-white editorial storytelling chapters.
 
-- **The shutter** is how things open: pages, pictures and buttons are uncovered from the bottom up,
-  the way a shopfront opens in the morning.
-- **The dust cover** is the honest placeholder. We have no 3D models of CKBS machines yet, and a
-  covered shape cannot be mistaken for a real product. When a real model arrives, the cover goes.
-- **Copper** marks what is live: the page you are on, a hotspot, the edge of the shutter. It is always a
-  thin line, never a block of colour.
+- **The 3D horizon deck** opens on deep midnight blue with radial calibration rings, real-time floor
+  reflections, and two-axis pointer + scroll parallax that pulls back from a flagship silhouette to the
+  lineup at true scale.
+- **High-contrast narrative chapters** alternate deep dark-blue 3D stages (`hall`, `navy`, `blue`) with
+  clean clinical off-white and cool ice-slate storytelling chapters (`light`, `mist`) so clinic and
+  salon buyers can scan partnership details and first-year coverage clearly.
+- **The machines** are 3D models made from CKBS's own photos, and the viewer says so. A machine without a
+  model stands under a dust cover, so it is never mistaken for a real product.
+- **Electric cyan and sapphire** mark what is live: the active page, calibration rings, hotspot
+  markers, scroll progress beams, and subtle blueprint hairlines.
 
-The buyers run beauty centres, salons and clinics. They care about training, repairs and trust, so
-the site talks about the machine and what happens after it is delivered.
+The buyers run beauty centres, salons and clinics. They care about machine reliability, operator
+training, maintenance and local repairs, so the site tells the full story from consultation through
+day-one operation and ongoing service.
 
 ## Colour
 
-The whole site stays dark, echoing CKBS's nocturnal machine-hall stage and glowing circuit mark.
-Sections are stepped dark blocks edge to edge. Set `data-surface` on the section:
+Dark blue remains the signature anchor across the header, 3D stages, hardware switcher, consultation
+callout and footer, paired with crisp clinical light contrast chapters for narrative reading. Set
+`data-surface` on each section:
 
 | Surface | Use |
 | --- | --- |
-| `hall` | Abyss midnight (`#020617`). Where machines stand, header and footer |
-| `navy` | Deep nocturnal indigo (`#06112e`). Reading, lists, team wall |
-| `pedestal` | Deep cobalt (`#0b1f4d`). Specs, raised plates, visit blocks and hang-tags |
-| `blue` | Illuminated stage sapphire (`#0f3278`). Key statements, machine stage light, callouts |
+| `hall` | Abyss ocean midnight (`#03091c`). 3D horizon stage, environments parallax chapter, header and footer |
+| `navy` | Deep midnight blue (`#061330`). Interactive 3D hardware switcher, reading lists, team wall |
+| `pedestal` | Cobalt architectural surface (`#0b214f`). Specs, raised plates, visit blocks and hang-tags |
+| `blue` | Illuminated stage sapphire (`#0e327a`). Consultation CTA, 3D turntable stage glow, key callouts |
+| `light` | Crisp clinical off-white (`#f4f7fc`). Editorial partnership narrative with deep dark-blue ink |
+| `mist` | Cool architectural ice-slate (`#e8eef8`). Four-phase delivery and after-sales journey |
 
-Components use the roles (`--color-heading`, `--color-line`, `--button-bg`), so they work on any surface.
-Stage backdrops carry a restrained nocturnal sapphire glow behind machines; no glass, no soft grey shadows.
+Components use semantic role tokens (`--color-heading`, `--color-line`, `--color-live`, `--button-bg`),
+so buttons, links and pending placeholders adapt cleanly on both dark and light surfaces.
+
+*(Note: Inner pages still use the dark-blue surfaces until the Home redesign is reviewed and rolled out across all routes.)*
 
 ## Type
 
@@ -40,18 +50,17 @@ Noto Sans Khmer; put `lang="km"` on any Khmer element.
 
 ## Layout
 
-- Left-aligned. Use the full width: big type on one side, the detail on the other.
-- Prefer full-width rows, tables and blocks to a grid of cards.
-- Large blocks and pictures have square corners. Only buttons and small plates use `--radius-plate`.
+- Left-aligned, full-width architectural grids framed by crisp `1px` blueprint hairlines and subtle
+  intersection crosshairs rather than boxed card grids.
+- Large blocks and pictures keep square corners. Only buttons and small plates use `--radius-plate`.
 
 ## Motion
 
-- One planned moment per page. Everything else stays still or follows the scrollbar or the pointer.
-- Do not fade and slide up every section.
-- What is visible on arrival animates with CSS keyframes, because the HTML is on screen before the
-  script runs. GSAP is for things further down and for scroll-driven movement.
-- CSS holds the finished state. GSAP animates from an offset to it, through `useSectionAnimation`, which
-  does nothing when the visitor prefers reduced motion.
+- Multi-plane scroll parallax (`driftLayers` with `[data-depth]`), scroll-scrubbed 3D camera motion,
+  two-axis pointer parallax on 3D stages, and scroll-linked progress beams on timelines.
+- What is visible on arrival renders cleanly with CSS first, before WebGL and GSAP enhance it.
+- CSS holds the finished state. GSAP runs through `useSectionAnimation`, which disables scroll motion
+  when the visitor prefers reduced motion.
 - Pin with CSS `position: sticky`, not ScrollTrigger pins.
 
 ## Words

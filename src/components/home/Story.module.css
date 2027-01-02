@@ -1,19 +1,16 @@
 /*
- * The composition of the hall. The canvas measures .light, .machine and .row, so the values here
- * place both the CSS version and the 3D one.
+ * Deep-ocean 3D horizon stage. The WebGL camera measures .light, .machine and .row so the CSS
+ * arrival frame and the interactive 3D scene share identical coordinates.
  */
 .story {
-  --headline: min(13.6vw, 13svh);
-  --headline-top: calc(var(--nav-height) + 7svh);
-  --light-top: calc(var(--nav-height) + 5svh);
-  /* The text under the machine needs 16.5rem. */
-  --feet: min(69svh, 100svh - 16.5rem);
+  --headline: min(13vw, 12.2svh);
+  --headline-top: calc(var(--nav-height) + 6.5svh);
+  --light-top: calc(var(--nav-height) + 4.5svh);
+  /* Room under the machine for lead, sublead and dual CTAs. */
+  --feet: min(65svh, 100svh - 19rem);
   --floor-line: calc(var(--feet) - 8svh);
   --machine-x: 54%;
   --machine-height: calc(var(--feet) - var(--headline-top) - 1.76 * var(--headline));
-  /* Same as SLAT and BAR in three/hall/mountHall.ts */
-  --slat: 3lvh;
-  --bar: 0.45lvh;
 
   position: relative;
   isolation: isolate;
@@ -21,28 +18,27 @@
 
 @media (min-aspect-ratio: 1/1) {
   .story {
-    /* "equipment." is 7.3 wide, and the cover reaches 0.8 to the left of the machine. */
-    --headline: min(19.5svh, (83vw - var(--edge)) / 8.1);
-    --headline-top: calc(var(--floor-line) - 1.97 * var(--headline));
-    --light-top: calc(var(--nav-height) + 7svh);
-    --floor-line: 72svh;
-    --feet: 90svh;
+    --headline: min(18.5svh, (82vw - var(--edge)) / 8.1);
+    --headline-top: calc(var(--floor-line) - 1.98 * var(--headline));
+    --light-top: calc(var(--nav-height) + 6svh);
+    --floor-line: 70svh;
+    --feet: 88svh;
     --machine-x: calc(var(--edge) + 8.1 * var(--headline));
-    --machine-height: min(69svh, 44vw);
+    --machine-height: min(68svh, 43vw);
   }
 }
 
 /* A phone on its side. */
 @media (min-aspect-ratio: 1/1) and (max-height: 32rem) {
   .story {
-    --headline: 15.5svh;
+    --headline: 14.5svh;
     --machine-x: 76%;
     --light-top: calc(var(--nav-height) + 3svh);
-    --floor-line: 61svh;
+    --floor-line: 59svh;
   }
 }
 
-/* Two sticky layers, one behind the headline and one in front of it. */
+/* Two sticky layers: atmospheric horizon behind the headline, 3D stage & parallax lines in front. */
 .track {
   position: absolute;
   inset: 0;
@@ -65,7 +61,8 @@
 }
 
 .back .stage {
-  background: radial-gradient(55% 40% at 50% 38%, var(--blue-stage-glow) 0%, var(--blue-stage) 100%);
+  background:
+    radial-gradient(62% 48% at 54% 40%, var(--sky-deep) 0%, var(--sky-twilight) 56%, var(--sky-midnight) 100%);
 }
 
 .light {
@@ -74,36 +71,32 @@
   height: calc(var(--floor-line) - var(--light-top));
 }
 
-.slats {
+/* Calm dark Sky Blue canopy with a soft luminous horizon edge. */
+.canopy {
   position: absolute;
   inset: 0 0 auto;
-  height: var(--floor-line);
-  border-bottom: var(--bar) solid var(--copper-500);
-  background: repeating-linear-gradient(
-    to top,
-    var(--navy-950) 0 calc(var(--slat) * 0.12),
-    var(--navy-800) calc(var(--slat) * 0.12),
-    var(--navy-900) var(--slat)
-  );
-  /* Open: only the last slats are still in view. */
-  transform: translateY(calc(var(--light-top) - var(--floor-line)));
+  height: var(--light-top);
+  border-bottom: 1px solid rgb(61 155 255 / 0.45);
+  background: linear-gradient(180deg, var(--sky-ink) 0%, var(--sky-midnight) 100%);
 }
 
 .floor {
   position: absolute;
   inset: var(--floor-line) 0 0;
-  background: var(--navy-950);
+  background: var(--sky-ink);
 }
 
-/* Light from the wall. Close to what the floor shader in three/hall/room.ts draws. */
+/* Smooth horizon light reflection on the dark Sky Blue floor matching room.ts. */
 .floor::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(#14429e, #0d2c6e 12%, #081d4a 30%, #05112e 65%, var(--navy-950));
+  background:
+    radial-gradient(56% 120% at 54% 0%, rgb(22 98 204 / 0.42) 0%, rgb(6 41 86 / 0.28) 36%, transparent 72%),
+    linear-gradient(var(--sky-azure), var(--sky-evening) 16%, var(--sky-night) 40%, var(--sky-ink) 84%);
 }
 
-/* The size of the machine itself, --tall metres high. Its picture is a larger window around it. */
+/* The size of the machine itself, --tall metres high. */
 .machine {
   --metre: calc(var(--machine-height) / var(--tall));
 
@@ -115,7 +108,7 @@
   transform: translateX(-50%);
 }
 
-/* The ordinary picture of the machine, darkened: the light is behind it. */
+/* Instant arrival silhouette lit from behind by the sapphire horizon before WebGL fades in. */
 .silhouette {
   position: absolute;
   bottom: calc(var(--window) * var(--floor) * var(--metre) * -1);
@@ -123,7 +116,7 @@
   width: auto;
   max-width: none;
   height: calc(var(--window) * var(--metre));
-  filter: brightness(0.27) saturate(2) drop-shadow(0 0 1px var(--glow-300));
+  filter: brightness(0.32) saturate(1.7) drop-shadow(0 0 2px var(--cyan-300));
   transform: translateX(-50%);
 }
 
@@ -143,36 +136,25 @@
   transition: visibility 0s 500ms;
 }
 
-/* The one planned moment of this page: the shutter goes up and the light comes on. */
 @media (prefers-reduced-motion: no-preference) {
-  .slats {
-    animation: open 1300ms var(--ease-shutter) 150ms backwards;
-  }
-
   .floor::before {
-    animation: light 1300ms var(--ease-shutter) 150ms backwards;
+    animation: horizon-light 1050ms var(--ease-out) 100ms backwards;
   }
 
   .silhouette {
-    animation: appear 1300ms var(--ease-shutter) 150ms backwards;
+    animation: horizon-appear 1050ms var(--ease-out) 100ms backwards;
   }
 }
 
-@keyframes open {
+@keyframes horizon-light {
   from {
-    transform: translateY(-0.6svh);
+    opacity: 0.2;
   }
 }
 
-@keyframes light {
+@keyframes horizon-appear {
   from {
-    opacity: 0.12;
-  }
-}
-
-@keyframes appear {
-  from {
-    filter: brightness(0.12);
+    filter: brightness(0.14);
   }
 }
 
@@ -188,15 +170,12 @@
   font-size: var(--headline);
   line-height: 0.9;
   letter-spacing: -0.02em;
-  /* Two lines on every screen. The margin ends at the edge of the screen: only for visitors who set
-     wider letters does the long word not fit, and then it breaks. */
   max-width: 8em;
   margin-right: calc(-1 * var(--edge));
   overflow-wrap: break-word;
 }
 
 .welcome {
-  /* The usual pale blue is too close to the light wall. */
   --color-focus: var(--white);
 
   position: absolute;
@@ -210,9 +189,16 @@
   max-width: none;
   color: var(--color-heading);
   font-family: var(--font-display);
-  font-size: clamp(1.1875rem, 0.9rem + 1.3vw, 2.25rem);
+  font-size: clamp(1.1875rem, 0.9rem + 1.25vw, 2.125rem);
   line-height: var(--leading-snug);
   letter-spacing: -0.01em;
+}
+
+.sublead {
+  max-width: 34rem;
+  margin-top: var(--space-3);
+  color: var(--color-text);
+  font-size: var(--text-base);
 }
 
 .actions {
@@ -222,15 +208,15 @@
 }
 
 .first {
-  --button-bg: var(--white);
-  --button-text: var(--navy-950);
-  --button-fill: var(--navy-950);
-  --button-fill-text: var(--white);
+  --button-bg: var(--sky-cloud);
+  --button-text: var(--sky-ink);
+  --button-fill: var(--sky-pure);
+  --button-fill-text: var(--sky-ink);
 }
 
 .second {
-  --button-bg: rgb(2 6 23 / 0.6);
-  box-shadow: inset 0 0 0 2px rgb(120 194 255 / 0.55);
+  --button-bg: rgb(1 10 22 / 0.65);
+  box-shadow: inset 0 0 0 1px rgb(182 216 255 / 0.45);
 }
 
 .lineup {
@@ -254,11 +240,11 @@
 .row {
   flex: 1;
   min-height: 0;
-  margin: calc(var(--nav-height) + 7svh) 0 9svh;
+  margin: calc(var(--nav-height) + 6svh) 0 7svh;
 }
 
 .caption {
-  padding-bottom: max(var(--space-6), 4svh);
+  padding-bottom: max(var(--space-8), 5svh);
 }
 
 .captionTitle {
@@ -266,14 +252,13 @@
 }
 
 .captionText {
-  max-width: 32rem;
+  max-width: 34rem;
   margin-block: var(--space-3) var(--space-4);
 }
 
-/* The margin holds the second shot. The height is the way into the light. */
-.push {
-  height: 90svh;
-  margin-top: 45svh;
+/* Scroll travel holding the three-machine panorama while the camera glides smoothly across it. */
+.hold {
+  height: 55svh;
 }
 
 @media (min-width: 40rem) {
@@ -284,11 +269,11 @@
 
 @media (min-width: 64rem) {
   .row {
-    margin: 15svh 8vw 9svh;
+    margin: 14svh 8vw 8svh;
   }
 
-  .push {
-    height: 110svh;
+  .hold {
+    height: 75svh;
   }
 
   .caption {
@@ -296,6 +281,8 @@
     grid-template-columns: 1.15fr 1fr;
     gap: var(--space-12);
     align-items: start;
+    padding-top: var(--space-6);
+    border-top: 1px solid rgb(182 216 255 / 0.2);
   }
 
   .captionText {
@@ -306,6 +293,10 @@
 @media (min-aspect-ratio: 1/1) and (max-height: 32rem) {
   .lead {
     font-size: 1.25rem;
+  }
+
+  .sublead {
+    display: none;
   }
 
   .actions,
@@ -322,10 +313,6 @@
   }
 }
 
-/*
- * A page zoomed to 300% or more, where only a few lines fit on the screen. The text comes first, one
- * line after the other, and there is no canvas. Same query as TINY in Story.tsx.
- */
 @media (max-width: 39.99rem) and (max-height: 22rem) {
   .arrival {
     height: auto;
@@ -349,7 +336,7 @@
   }
 }
 
-/* Without the canvas: two ordinary screens, each with its own piece of the hall. */
+/* Fallback without WebGL: two crisp screens sharing the same dark-blue horizon palette. */
 .story[data-view='still'] .track {
   inset: 0 0 auto;
 }
@@ -359,7 +346,7 @@
   height: 100svh;
 }
 
-.story[data-view='still'] .push {
+.story[data-view='still'] .hold {
   display: none;
 }
 
@@ -367,11 +354,11 @@
   position: relative;
   height: auto;
   background: linear-gradient(
-    var(--navy-900) 0 6rem,
-    var(--copper-500) 6rem 6.25rem,
-    var(--blue-stage) 6.25rem calc(6.25rem + 32vw),
-    var(--navy-800) calc(6.25rem + 32vw),
-    var(--navy-950) calc(6.25rem + 32vw + 24rem)
+    var(--navy-900) 0 5rem,
+    rgb(61 155 255 / 0.5) 5rem calc(5rem + 1px),
+    var(--blue-stage) calc(5rem + 1px) calc(5rem + 32vw),
+    var(--navy-800) calc(5rem + 32vw),
+    var(--navy-950) calc(5rem + 32vw + 22rem)
   );
 }
 
@@ -383,7 +370,7 @@
   align-items: flex-end;
   justify-content: center;
   height: 36vw;
-  margin: 8rem 0 7vw;
+  margin: 7rem 0 7vw;
 }
 
 /* A still has empty space around the machine. */

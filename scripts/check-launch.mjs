@@ -285,7 +285,7 @@ function print({ needs, claims, covered, steps }, markdown) {
   }
   if (claims.length > 0) {
     heading(`CKBS needs to confirm (${claims.length})`, 2);
-    console.log('Taken from the public Facebook page. After a yes, delete the CONFIRM comment above the line.');
+    console.log('Taken from the public Facebook page, the brochures and the photos. After a yes, delete the CONFIRM comment above the line.');
     perFile(claims, ({ text, claim }) => (claim ? `"${claim}" (${text})` : text));
   }
   if (steps.length > 0) {

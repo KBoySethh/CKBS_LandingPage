@@ -1,33 +1,60 @@
 import type { CSSProperties } from 'react';
-import { Link } from 'react-router';
+import { driftLayers } from '../../animations/animationUtils';
+import { useSectionAnimation } from '../../animations/hooks/useSectionAnimation';
 import { machineHeight, machines } from '../../content/equipment';
 import { homeCopy } from '../../content/home';
 import { MachineStill } from '../equipment/MachineStill';
+import { Button } from '../ui/Button';
 import styles from './Audience.module.css';
 
-const { title, text, link } = homeCopy.audience;
+const { title, intro, groups, link } = homeCopy.sectors;
 const machine = machines[1] ?? machines[0];
 
+/**
+ * Environments we equip: deep dark-blue multi-plane parallax chapter separating background
+ * blueprint lighting, architectural sector rows, and foreground hardware depth.
+ */
 export function Audience() {
+  const ref = useSectionAnimation<HTMLElement>(({ section }) => {
+    driftLayers(section);
+  });
+
   return (
     <section
-      className={styles.audience}
-      data-surface="navy"
+      ref={ref}
+      className={`section ${styles.audience}`}
+      data-surface="hall"
       style={{ '--tall': machineHeight(machine) } as CSSProperties}
     >
-      <div className="container">
-        <h2 className={styles.title}>
-          {title.map((line) => (
-            <span key={line}>{line} </span>
+      <div className={styles.atmosphere} data-depth="0.14" aria-hidden="true" />
+      <div className={`container ${styles.content}`}>
+        <div className={styles.header}>
+          <h2 className={styles.title}>
+            {title.map((line) => (
+              <span key={line}>{line} </span>
+            ))}
+          </h2>
+          <p className={styles.intro}>{intro}</p>
+        </div>
+
+        <ul className={styles.groups}>
+          {groups.map((group) => (
+            <li key={group.id} className={styles.group}>
+              <h3 className={styles.groupTitle}>{group.title}</h3>
+              <p className={styles.groupText}>{group.text}</p>
+            </li>
           ))}
-        </h2>
-        <p className={styles.text}>{text}</p>
-        <Link className="text-link" to="/about">
-          {link}
-        </Link>
+        </ul>
+
+        <div className={styles.more}>
+          <Button to={link.to}>{link.label}</Button>
+        </div>
       </div>
-      <div className={styles.machine} aria-hidden="true">
-        <MachineStill machine={machine} sizes="(min-width: 64rem) 48vw, 110vw" />
+
+      <div className={styles.machineWrap} aria-hidden="true">
+        <div className={styles.machine} data-depth="-0.1">
+          <MachineStill machine={machine} sizes="(min-width: 64rem) 42vw, 95vw" />
+        </div>
       </div>
     </section>
   );

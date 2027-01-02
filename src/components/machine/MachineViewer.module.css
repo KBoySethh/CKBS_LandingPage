@@ -18,8 +18,8 @@
 }
 
 .viewer {
-  /* The ring is copper everywhere, also on blue, where the usual colour for live things is white. */
-  --ring: var(--copper-300);
+  /* Precision calibration ring in electric cyan across every surface. */
+  --ring: var(--cyan-400);
 
   container-type: size;
 }
@@ -117,7 +117,7 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-/* A navy disc under the copper ring keeps it visible on the cloth and on every wall. */
+/* A navy disc under the cyan ring keeps it visible on every model and backdrop. */
 .marker::before,
 .marker::after {
   content: '';
@@ -128,7 +128,7 @@
 .marker::before {
   width: 1.625rem;
   height: 1.625rem;
-  border: 2px solid var(--copper-300);
+  border: 2px solid var(--cyan-400);
   background: var(--navy-950);
 }
 
@@ -136,7 +136,7 @@
   z-index: 1;
   width: 0.4375rem;
   height: 0.4375rem;
-  background: var(--copper-300);
+  background: var(--cyan-400);
 }
 
 .marker:focus-visible {
@@ -149,7 +149,7 @@
 }
 
 .marker[aria-expanded='true']::before {
-  background: var(--copper-300);
+  background: var(--cyan-400);
 }
 
 .marker[aria-expanded='true']::after {

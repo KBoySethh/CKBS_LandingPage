@@ -1,0 +1,231 @@
+.showcase {
+  position: relative;
+  border-top: 1px solid var(--color-line);
+  background:
+    radial-gradient(60% 50% at 74% 58%, rgb(22 98 204 / 0.22), transparent 72%),
+    var(--color-bg);
+}
+
+.header {
+  display: grid;
+  gap: var(--space-4);
+  padding-bottom: var(--space-8);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.title {
+  max-width: 14em;
+  font-size: var(--text-3xl);
+}
+
+.intro {
+  margin-top: var(--space-4);
+  color: var(--color-text);
+  font-size: var(--text-lg);
+}
+
+.allLink {
+  justify-self: start;
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-8);
+  margin-top: var(--space-8);
+}
+
+/* Phones: one row to swipe through, straight above the machine it changes. */
+.selector {
+  display: flex;
+  margin-inline: calc(var(--edge) * -1);
+  padding-inline: var(--edge);
+  overflow-x: auto;
+  border-block: 1px solid var(--color-line);
+  scroll-padding-inline: var(--edge);
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.tab {
+  position: relative;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-height: 3.75rem;
+  padding: var(--space-4);
+  border: 0;
+  background: transparent;
+  color: var(--color-muted);
+  text-align: left;
+  cursor: pointer;
+  scroll-snap-align: start;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tab:focus-visible {
+  outline-offset: -3px;
+}
+
+.tab::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--cyan-400);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.tab[aria-pressed='true'] {
+  background: rgb(22 98 204 / 0.24);
+  color: var(--color-heading);
+}
+
+.tab[aria-pressed='true']::after {
+  transform: none;
+}
+
+.tabName {
+  font-family: var(--font-display);
+  font-size: var(--text-base);
+  line-height: var(--leading-snug);
+}
+
+.tabUse {
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+}
+
+.tab[aria-pressed='true'] .tabUse {
+  color: var(--cyan-300);
+}
+
+.details {
+  display: grid;
+  gap: var(--space-4);
+  order: 1;
+}
+
+.machineTitle {
+  font-size: var(--text-2xl);
+}
+
+.summary {
+  color: var(--color-text);
+  font-size: var(--text-base);
+}
+
+.actions {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.secondary {
+  --button-bg: transparent;
+  --button-text: var(--white);
+  --button-fill: var(--sky-cloud);
+  --button-fill-text: var(--sky-ink);
+  box-shadow: inset 0 0 0 1px rgb(182 216 255 / 0.45);
+}
+
+/* Smooth radial Sky Blue stage giving MachineViewer explicit height for container queries. */
+.stage {
+  position: relative;
+  min-height: clamp(25rem, 62svh, 40rem);
+  border: 1px solid var(--color-line);
+  background:
+    radial-gradient(65% 58% at 50% 44%, var(--sky-deep) 0%, var(--sky-twilight) 54%, var(--sky-ink) 100%);
+  overflow: hidden;
+}
+
+.viewer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.stillWrap {
+  --metre: 18rem;
+  display: grid;
+  place-items: center;
+  height: 100%;
+  padding: var(--space-8);
+}
+
+@media (hover: hover) {
+  .tab:hover {
+    background: rgb(22 98 204 / 0.14);
+    color: var(--color-heading);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tab {
+    transition:
+      background-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out);
+  }
+
+  .tab::after {
+    transition: transform 320ms var(--ease-out);
+  }
+}
+
+@media (min-width: 40rem) {
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+  }
+}
+
+@media (min-width: 64rem) {
+  .header {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: var(--space-12);
+  }
+
+  .grid {
+    grid-template-columns: 5fr 7fr;
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(2.5rem, 4vw, 5rem);
+    align-items: start;
+  }
+
+  .selector {
+    display: grid;
+    margin-inline: 0;
+    padding-inline: 0;
+    border-bottom: 0;
+  }
+
+  .tab {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: 3.25rem;
+    padding-block: var(--space-3);
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .tabUse {
+    white-space: nowrap;
+  }
+
+  /* Room for the longest text, so the page below does not jump between machines. */
+  .details {
+    order: 0;
+    min-height: 17rem;
+    align-content: start;
+  }
+
+  .stage {
+    grid-area: 1 / 2 / span 2;
+    align-self: stretch;
+    min-height: clamp(32rem, 68svh, 44rem);
+  }
+}

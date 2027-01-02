@@ -1,7 +1,9 @@
 import { Audience } from '../components/home/Audience';
 import { Contact } from '../components/home/Contact';
+import { EquipmentShowcase } from '../components/home/EquipmentShowcase';
+import { LifecycleJourney } from '../components/home/LifecycleJourney';
+import { PartnerStory } from '../components/home/PartnerStory';
 import { Story } from '../components/home/Story';
-import { Support } from '../components/home/Support';
 import { homeCopy } from '../content/home';
 import { pageMeta } from '../content/meta';
 
@@ -11,7 +13,9 @@ export default function Home() {
   return (
     <>
       <Story />
-      <Support />
+      <PartnerStory />
+      <EquipmentShowcase />
+      <LifecycleJourney />
       <Audience />
       <Contact />
     </>
